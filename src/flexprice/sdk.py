@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from flexprice.analytics import Analytics
     from flexprice.billing_entities import BillingEntities
     from flexprice.checkout import Checkout
+    from flexprice.collections import Collections
     from flexprice.commitments import Commitments
     from flexprice.contracts import Contracts
     from flexprice.costs import Costs
@@ -75,6 +76,7 @@ class Flexprice(BaseSDK):
     analytics: "Analytics"
     billing_entities: "BillingEntities"
     checkout: "Checkout"
+    collections: "Collections"
     commitments: "Commitments"
     contracts: "Contracts"
     costs: "Costs"
@@ -123,6 +125,7 @@ class Flexprice(BaseSDK):
         "analytics": ("flexprice.analytics", "Analytics"),
         "billing_entities": ("flexprice.billing_entities", "BillingEntities"),
         "checkout": ("flexprice.checkout", "Checkout"),
+        "collections": ("flexprice.collections", "Collections"),
         "commitments": ("flexprice.commitments", "Commitments"),
         "contracts": ("flexprice.contracts", "Contracts"),
         "costs": ("flexprice.costs", "Costs"),

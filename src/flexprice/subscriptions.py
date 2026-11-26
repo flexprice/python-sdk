@@ -91,7 +91,9 @@ class Subscriptions(BaseSDK):
             ]
         ] = None,
         payment_behavior: Optional[models.PaymentBehavior] = None,
-        payment_terms: Optional[models.PaymentTerms] = None,
+        payment_terms: Optional[models.CreateSubscriptionRequestPaymentTerms] = None,
+        payment_terms_days: Optional[int] = None,
+        payment_terms_type: Optional[models.PaymentTermsType] = None,
         phases: Optional[
             Union[
                 Iterable[models.SubscriptionPhaseCreateRequest],
@@ -179,6 +181,8 @@ class Subscriptions(BaseSDK):
         :param override_line_items: OverrideLineItems overrides specific plan prices for this subscription.
         :param payment_behavior:
         :param payment_terms:
+        :param payment_terms_days: PaymentTermsDays is the days after the issue date an invoice falls due; only with DAYS.
+        :param payment_terms_type: DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.
         :param phases:
         :param proration_behavior:
         :param settings:
@@ -262,6 +266,8 @@ class Subscriptions(BaseSDK):
             ),
             payment_behavior=payment_behavior,
             payment_terms=payment_terms,
+            payment_terms_days=payment_terms_days,
+            payment_terms_type=payment_terms_type,
             phases=utils.get_pydantic_model(
                 phases, Optional[List[models.SubscriptionPhaseCreateRequest]]
             ),
@@ -437,7 +443,9 @@ class Subscriptions(BaseSDK):
             ]
         ] = None,
         payment_behavior: Optional[models.PaymentBehavior] = None,
-        payment_terms: Optional[models.PaymentTerms] = None,
+        payment_terms: Optional[models.CreateSubscriptionRequestPaymentTerms] = None,
+        payment_terms_days: Optional[int] = None,
+        payment_terms_type: Optional[models.PaymentTermsType] = None,
         phases: Optional[
             Union[
                 Iterable[models.SubscriptionPhaseCreateRequest],
@@ -525,6 +533,8 @@ class Subscriptions(BaseSDK):
         :param override_line_items: OverrideLineItems overrides specific plan prices for this subscription.
         :param payment_behavior:
         :param payment_terms:
+        :param payment_terms_days: PaymentTermsDays is the days after the issue date an invoice falls due; only with DAYS.
+        :param payment_terms_type: DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.
         :param phases:
         :param proration_behavior:
         :param settings:
@@ -608,6 +618,8 @@ class Subscriptions(BaseSDK):
             ),
             payment_behavior=payment_behavior,
             payment_terms=payment_terms,
+            payment_terms_days=payment_terms_days,
+            payment_terms_type=payment_terms_type,
             phases=utils.get_pydantic_model(
                 phases, Optional[List[models.SubscriptionPhaseCreateRequest]]
             ),
@@ -3968,6 +3980,8 @@ class Subscriptions(BaseSDK):
         cancel_at: Optional[datetime] = None,
         cancel_at_period_end: Optional[bool] = None,
         parent_subscription_id: Optional[str] = None,
+        payment_terms_days: Optional[int] = None,
+        payment_terms_type: Optional[models.PaymentTermsType] = None,
         proration_behavior: Optional[models.ProrationBehavior] = None,
         settings: Optional[
             Union[models.SettingsOverride, models.SettingsOverrideTypedDict]
@@ -3986,6 +4000,8 @@ class Subscriptions(BaseSDK):
         :param cancel_at:
         :param cancel_at_period_end: Pointer so omitting the field leaves the stored value unchanged; sending it sets the flag.
         :param parent_subscription_id: ParentSubscriptionID sets or clears the parent subscription. Omit to leave unchanged; send \"\" to clear.
+        :param payment_terms_days: PaymentTermsDays is the days after the issue date an invoice falls due; only with DAYS.
+        :param payment_terms_type: DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.
         :param proration_behavior:
         :param settings:
         :param status:
@@ -4010,6 +4026,8 @@ class Subscriptions(BaseSDK):
                 cancel_at=cancel_at,
                 cancel_at_period_end=cancel_at_period_end,
                 parent_subscription_id=parent_subscription_id,
+                payment_terms_days=payment_terms_days,
+                payment_terms_type=payment_terms_type,
                 proration_behavior=proration_behavior,
                 settings=utils.get_pydantic_model(
                     settings, Optional[models.SettingsOverride]
@@ -4096,6 +4114,8 @@ class Subscriptions(BaseSDK):
         cancel_at: Optional[datetime] = None,
         cancel_at_period_end: Optional[bool] = None,
         parent_subscription_id: Optional[str] = None,
+        payment_terms_days: Optional[int] = None,
+        payment_terms_type: Optional[models.PaymentTermsType] = None,
         proration_behavior: Optional[models.ProrationBehavior] = None,
         settings: Optional[
             Union[models.SettingsOverride, models.SettingsOverrideTypedDict]
@@ -4114,6 +4134,8 @@ class Subscriptions(BaseSDK):
         :param cancel_at:
         :param cancel_at_period_end: Pointer so omitting the field leaves the stored value unchanged; sending it sets the flag.
         :param parent_subscription_id: ParentSubscriptionID sets or clears the parent subscription. Omit to leave unchanged; send \"\" to clear.
+        :param payment_terms_days: PaymentTermsDays is the days after the issue date an invoice falls due; only with DAYS.
+        :param payment_terms_type: DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.
         :param proration_behavior:
         :param settings:
         :param status:
@@ -4138,6 +4160,8 @@ class Subscriptions(BaseSDK):
                 cancel_at=cancel_at,
                 cancel_at_period_end=cancel_at_period_end,
                 parent_subscription_id=parent_subscription_id,
+                payment_terms_days=payment_terms_days,
+                payment_terms_type=payment_terms_type,
                 proration_behavior=proration_behavior,
                 settings=utils.get_pydantic_model(
                     settings, Optional[models.SettingsOverride]

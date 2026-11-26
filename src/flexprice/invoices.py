@@ -1266,7 +1266,8 @@ class Invoices(BaseSDK):
         :param period_start_gte: period_start_gte filters invoices with period_start >= value
         :param period_start_lt: period_start_lt filters invoices with period_start < value
         :param period_start_lte: period_start_lte filters invoices with period_start <= value
-        :param skip_line_items: SkipLineItems if true, will not include line items in the response
+        :param skip_line_items: SkipLineItems if true, will not include line items in the response.
+            Pages that include line items are limited to MaxInvoiceListLimitWithLineItems invoices.
         :param sort:
         :param start_time:
         :param status:
@@ -1489,7 +1490,8 @@ class Invoices(BaseSDK):
         :param period_start_gte: period_start_gte filters invoices with period_start >= value
         :param period_start_lt: period_start_lt filters invoices with period_start < value
         :param period_start_lte: period_start_lte filters invoices with period_start <= value
-        :param skip_line_items: SkipLineItems if true, will not include line items in the response
+        :param skip_line_items: SkipLineItems if true, will not include line items in the response.
+            Pages that include line items are limited to MaxInvoiceListLimitWithLineItems invoices.
         :param sort:
         :param start_time:
         :param status:
