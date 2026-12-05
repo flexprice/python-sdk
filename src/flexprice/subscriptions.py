@@ -7714,6 +7714,7 @@ class Subscriptions(BaseSDK):
         *,
         id: str,
         metadata: Optional[Mapping[str, str]] = None,
+        pause_grace_period_days: Optional[int] = None,
         proration_behavior: Optional[models.ProrationBehavior] = None,
         reason: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -7723,11 +7724,14 @@ class Subscriptions(BaseSDK):
     ) -> models.PauseSubscriptionResponse:
         r"""Pause subscription
 
-        Use when a customer stops temporarily. Pauses an active subscription now: usage and arrear fixed charges up to the pause are billed on a closing invoice, and every paused period after it gets a $0 skipped invoice.
+        Use when a customer stops temporarily. Pauses an active subscription now without raising an invoice.
 
         :param id: Subscription ID
         :param metadata: Metadata stored on the pause
             @Example {\"requested_by\": \"customer\", \"channel\": \"support_ticket\"}
+        :param pause_grace_period_days: PauseGracePeriodDays cancels the subscription if it is not resumed within these days.
+            @Description Must not go past the current period end. When omitted, the pause_grace_period_days of the subscription_config setting is used, capped at the period end, and without it the subscription is cancelled at the current period end if it is still paused.
+            @Example 15
         :param proration_behavior:
         :param reason: Reason for pausing the subscription
             @Description Optional reason for the pause. Maximum 255 characters
@@ -7751,6 +7755,7 @@ class Subscriptions(BaseSDK):
             id=id,
             body=models.PauseSubscriptionRequest(
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
+                pause_grace_period_days=pause_grace_period_days,
                 proration_behavior=proration_behavior,
                 reason=reason,
             ),
@@ -7832,6 +7837,7 @@ class Subscriptions(BaseSDK):
         *,
         id: str,
         metadata: Optional[Mapping[str, str]] = None,
+        pause_grace_period_days: Optional[int] = None,
         proration_behavior: Optional[models.ProrationBehavior] = None,
         reason: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -7841,11 +7847,14 @@ class Subscriptions(BaseSDK):
     ) -> models.PauseSubscriptionResponse:
         r"""Pause subscription
 
-        Use when a customer stops temporarily. Pauses an active subscription now: usage and arrear fixed charges up to the pause are billed on a closing invoice, and every paused period after it gets a $0 skipped invoice.
+        Use when a customer stops temporarily. Pauses an active subscription now without raising an invoice.
 
         :param id: Subscription ID
         :param metadata: Metadata stored on the pause
             @Example {\"requested_by\": \"customer\", \"channel\": \"support_ticket\"}
+        :param pause_grace_period_days: PauseGracePeriodDays cancels the subscription if it is not resumed within these days.
+            @Description Must not go past the current period end. When omitted, the pause_grace_period_days of the subscription_config setting is used, capped at the period end, and without it the subscription is cancelled at the current period end if it is still paused.
+            @Example 15
         :param proration_behavior:
         :param reason: Reason for pausing the subscription
             @Description Optional reason for the pause. Maximum 255 characters
@@ -7869,6 +7878,7 @@ class Subscriptions(BaseSDK):
             id=id,
             body=models.PauseSubscriptionRequest(
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
+                pause_grace_period_days=pause_grace_period_days,
                 proration_behavior=proration_behavior,
                 reason=reason,
             ),
@@ -7950,7 +7960,6 @@ class Subscriptions(BaseSDK):
         *,
         id: str,
         metadata: Optional[Mapping[str, str]] = None,
-        proration_behavior: Optional[models.ProrationBehavior] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -7958,12 +7967,11 @@ class Subscriptions(BaseSDK):
     ) -> models.ResumeSubscriptionResponse:
         r"""Resume subscription
 
-        Use when a paused customer comes back. Resumes a paused subscription now on its existing billing anchor: the first period runs from the resume to the next billing date and its advance charges are invoiced at once.
+        Use when a paused customer comes back. Resumes a paused subscription now without raising an invoice: its scheduled cancellation is removed and the period's invoice is billed at the period end.
 
         :param id: Subscription ID
         :param metadata: Metadata merged into the pause
             @Example {\"resumed_by\": \"admin\"}
-        :param proration_behavior:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -7983,7 +7991,6 @@ class Subscriptions(BaseSDK):
             id=id,
             body=models.ResumeSubscriptionRequest(
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
-                proration_behavior=proration_behavior,
             ),
         )
 
@@ -8063,7 +8070,6 @@ class Subscriptions(BaseSDK):
         *,
         id: str,
         metadata: Optional[Mapping[str, str]] = None,
-        proration_behavior: Optional[models.ProrationBehavior] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -8071,12 +8077,11 @@ class Subscriptions(BaseSDK):
     ) -> models.ResumeSubscriptionResponse:
         r"""Resume subscription
 
-        Use when a paused customer comes back. Resumes a paused subscription now on its existing billing anchor: the first period runs from the resume to the next billing date and its advance charges are invoiced at once.
+        Use when a paused customer comes back. Resumes a paused subscription now without raising an invoice: its scheduled cancellation is removed and the period's invoice is billed at the period end.
 
         :param id: Subscription ID
         :param metadata: Metadata merged into the pause
             @Example {\"resumed_by\": \"admin\"}
-        :param proration_behavior:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -8096,7 +8101,6 @@ class Subscriptions(BaseSDK):
             id=id,
             body=models.ResumeSubscriptionRequest(
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
-                proration_behavior=proration_behavior,
             ),
         )
 

@@ -112,7 +112,7 @@ class Events(BaseSDK):
                 models.errors.ErrorResponseData, http_res
             )
             raise models.errors.ErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
+        if utils.match_response(http_res, ["500", "503"], "application/json"):
             response_data = unmarshal_json_response(
                 models.errors.ErrorResponseData, http_res
             )
@@ -234,7 +234,7 @@ class Events(BaseSDK):
                 models.errors.ErrorResponseData, http_res
             )
             raise models.errors.ErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
+        if utils.match_response(http_res, ["500", "503"], "application/json"):
             response_data = unmarshal_json_response(
                 models.errors.ErrorResponseData, http_res
             )
@@ -633,7 +633,7 @@ class Events(BaseSDK):
                 models.errors.ErrorResponseData, http_res
             )
             raise models.errors.ErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
+        if utils.match_response(http_res, ["500", "503"], "application/json"):
             response_data = unmarshal_json_response(
                 models.errors.ErrorResponseData, http_res
             )
@@ -740,7 +740,7 @@ class Events(BaseSDK):
                 models.errors.ErrorResponseData, http_res
             )
             raise models.errors.ErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
+        if utils.match_response(http_res, ["500", "503"], "application/json"):
             response_data = unmarshal_json_response(
                 models.errors.ErrorResponseData, http_res
             )
