@@ -5,15 +5,18 @@ from .filtercondition import FilterCondition, FilterConditionTypedDict
 from .sortcondition import SortCondition, SortConditionTypedDict
 from .status import Status
 from datetime import datetime
-from flexprice.types import BaseModel, UNSET_SENTINEL
+from flexprice.types import BaseModel, UNSET_SENTINEL, UnrecognizedStr
 from pydantic import model_serializer
-from typing import Dict, List, Literal, Optional
+from typing import Dict, List, Literal, Optional, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-CustomerFilterOrder = Literal[
-    "asc",
-    "desc",
+CustomerFilterOrder = Union[
+    Literal[
+        "asc",
+        "desc",
+    ],
+    UnrecognizedStr,
 ]
 
 

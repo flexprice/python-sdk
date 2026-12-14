@@ -19,6 +19,8 @@ class ScheduledTasks(BaseSDK):
         entity_type: Optional[str] = None,
         interval: Optional[str] = None,
         enabled: Optional[bool] = None,
+        origin: Optional[models.Origin] = None,
+        exclude_origin: Optional[models.ExcludeOrigin] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -26,7 +28,8 @@ class ScheduledTasks(BaseSDK):
     ) -> models.ListScheduledTasksResponse:
         r"""List scheduled tasks
 
-        Use when listing or managing scheduled tasks in an admin UI. Returns a list; supports filtering by status, type, and pagination.
+        Use when listing or managing scheduled tasks in an admin UI. Returns all exports, including those without a connection; supports filtering and pagination.
+        report and analytics_view rows omit source_config when the caller lacks analytics read access.
 
         :param limit: Limit
         :param offset: Offset
@@ -34,6 +37,8 @@ class ScheduledTasks(BaseSDK):
         :param entity_type: Filter by entity type
         :param interval: Filter by interval
         :param enabled: Filter by enabled status
+        :param origin: Only exports created from this origin
+        :param exclude_origin: Hide exports created from this origin
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -56,6 +61,8 @@ class ScheduledTasks(BaseSDK):
             entity_type=entity_type,
             interval=interval,
             enabled=enabled,
+            origin=origin,
+            exclude_origin=exclude_origin,
         )
 
         req = self._build_request(
@@ -135,6 +142,8 @@ class ScheduledTasks(BaseSDK):
         entity_type: Optional[str] = None,
         interval: Optional[str] = None,
         enabled: Optional[bool] = None,
+        origin: Optional[models.Origin] = None,
+        exclude_origin: Optional[models.ExcludeOrigin] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -142,7 +151,8 @@ class ScheduledTasks(BaseSDK):
     ) -> models.ListScheduledTasksResponse:
         r"""List scheduled tasks
 
-        Use when listing or managing scheduled tasks in an admin UI. Returns a list; supports filtering by status, type, and pagination.
+        Use when listing or managing scheduled tasks in an admin UI. Returns all exports, including those without a connection; supports filtering and pagination.
+        report and analytics_view rows omit source_config when the caller lacks analytics read access.
 
         :param limit: Limit
         :param offset: Offset
@@ -150,6 +160,8 @@ class ScheduledTasks(BaseSDK):
         :param entity_type: Filter by entity type
         :param interval: Filter by interval
         :param enabled: Filter by enabled status
+        :param origin: Only exports created from this origin
+        :param exclude_origin: Hide exports created from this origin
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -172,6 +184,8 @@ class ScheduledTasks(BaseSDK):
             entity_type=entity_type,
             interval=interval,
             enabled=enabled,
+            origin=origin,
+            exclude_origin=exclude_origin,
         )
 
         req = self._build_request_async(
@@ -245,11 +259,28 @@ class ScheduledTasks(BaseSDK):
     def create_scheduled_task(
         self,
         *,
-        connection_id: str,
         entity_type: models.ScheduledTaskEntityType,
         interval: models.ScheduledTaskInterval,
-        job_config: Union[models.S3JobConfig, models.S3JobConfigTypedDict],
+        connection_id: Optional[str] = None,
+        email_config: Optional[
+            Union[models.ExportEmailConfig, models.ExportEmailConfigTypedDict]
+        ] = None,
         enabled: Optional[bool] = None,
+        job_config: Optional[
+            Union[models.S3JobConfig, models.S3JobConfigTypedDict]
+        ] = None,
+        name: Optional[str] = None,
+        origin: Optional[models.ExportOrigin] = None,
+        run_now: Optional[bool] = None,
+        run_window: Optional[
+            Union[models.ExportRunWindow, models.ExportRunWindowTypedDict]
+        ] = None,
+        schedule: Optional[
+            Union[models.ExportSchedule, models.ExportScheduleTypedDict]
+        ] = None,
+        source_config: Optional[
+            Union[models.ExportSourceConfig, models.ExportSourceConfigTypedDict]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -258,12 +289,30 @@ class ScheduledTasks(BaseSDK):
         r"""Create scheduled task
 
         Use when setting up recurring data exports or other scheduled jobs. Ideal for report generation or syncing data on a schedule.
+        connection_id is optional. Without it the export is written to a Flexprice-managed bucket (managed_copy=true) and downloaded from the console; job_config may then only set export_metadata_fields and compression. job_config is required when connection_id is set.
+        interval is hourly, daily, weekly, monthly or manual; 15MIN, 30MIN and custom are retired and rejected; a pre-existing export may still report one. Clients should tolerate new values. schedule ({hour, minute, day_of_week 0 (Sunday) to 6 (Saturday), day_of_month 1-28, timezone}) is required for weekly and monthly, optional for hourly and daily, and not allowed for manual; timezone is an IANA name and is required inside schedule. Weekly schedules require day_of_week and monthly schedules require day_of_month; each is rejected for other intervals. A schedule time that daylight saving skips or repeats in its timezone (for example 02:30 or 01:30 America/Los_Angeles) is rejected for daily, weekly and monthly exports.
+        Window = the previous full period before the scheduled time, in the schedule's timezone; weekly = the previous full ISO week (Monday 00:00 to the following Monday 00:00) whatever day_of_week is, so a Sunday run covers the week that ended six days earlier; monthly = previous calendar month; manual = previous UTC day unless a window is given.
+        email_config recipients are allowed only for daily, weekly, monthly and manual exports; hourly rejects them.
+        entity_type report or analytics_view exports a predefined report or a saved view and requires source_config ({report_key, report_params} for report, {view_id} for analytics_view); source_config cannot be changed later. Clients should tolerate new entity_type values.
+        origin is console (default) or customers_page; customers_page requires customer_filter. customer_filter inside source_config limits the export to matching customers, needs origin customers_page, and is allowed for customers, wallet_ledger, invoice, credit_topups, credit_usage and usage_analytics exports and for reports with a customer dimension; entity_type customers requires it. Until customer filtered exports are enabled for the deployment, customer_filter and entity_type customers return 400.
+        An empty customer_filter exports published customers only; add a status filter to include archived ones. Supported customer_filter fields are filters, metadata, email, billing_entity_id and status; unknown fields and customer id lists are rejected, and limit, offset and sort are ignored.
+        A customers export is a snapshot of the customer list at run time and ignores the run window; it allows interval daily, weekly, monthly or manual.
+        run_now (manual exports only) starts a run right after creation, optionally over run_window; the response then carries run.workflow_id. If the run cannot start, the request fails and the export is deleted best-effort; if that delete fails, the error names the export id.
+        source_config is required for report and analytics_view exports and for customers exports; other entity types accept only customer_filter in it, and only when it is allowed for them. run_window needs both start_time and end_time.
+        Report sources allow interval daily, weekly, monthly or manual; schedule is required unless manual. The window is the period before the scheduled time's date in the schedule's timezone, as whole UTC days (a Dec 1 00:30 Asia/Kolkata monthly run covers November UTC), and a custom run window must be whole UTC days and its end is exclusive (Nov 1 to Nov 10 excludes Nov 10). A timeseries report grain (or the report's default grain) may not be coarser than the interval: week or month on daily and month on weekly are rejected. export_metadata_fields is not allowed. These exports also need analytics read access.
 
-        :param connection_id:
         :param entity_type:
         :param interval:
-        :param job_config:
+        :param connection_id:
+        :param email_config:
         :param enabled:
+        :param job_config:
+        :param name:
+        :param origin:
+        :param run_now: Manual exports only; starts a run right after creation.
+        :param run_window:
+        :param schedule:
+        :param source_config:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -281,10 +330,27 @@ class ScheduledTasks(BaseSDK):
 
         request = models.CreateScheduledTaskRequest(
             connection_id=connection_id,
+            email_config=utils.get_pydantic_model(
+                email_config, Optional[models.ExportEmailConfig]
+            ),
             enabled=enabled,
             entity_type=entity_type,
             interval=interval,
-            job_config=utils.get_pydantic_model(job_config, models.S3JobConfig),
+            job_config=utils.get_pydantic_model(
+                job_config, Optional[models.S3JobConfig]
+            ),
+            name=name,
+            origin=origin,
+            run_now=run_now,
+            run_window=utils.get_pydantic_model(
+                run_window, Optional[models.ExportRunWindow]
+            ),
+            schedule=utils.get_pydantic_model(
+                schedule, Optional[models.ExportSchedule]
+            ),
+            source_config=utils.get_pydantic_model(
+                source_config, Optional[models.ExportSourceConfig]
+            ),
         )
 
         req = self._build_request(
@@ -361,11 +427,28 @@ class ScheduledTasks(BaseSDK):
     async def create_scheduled_task_async(
         self,
         *,
-        connection_id: str,
         entity_type: models.ScheduledTaskEntityType,
         interval: models.ScheduledTaskInterval,
-        job_config: Union[models.S3JobConfig, models.S3JobConfigTypedDict],
+        connection_id: Optional[str] = None,
+        email_config: Optional[
+            Union[models.ExportEmailConfig, models.ExportEmailConfigTypedDict]
+        ] = None,
         enabled: Optional[bool] = None,
+        job_config: Optional[
+            Union[models.S3JobConfig, models.S3JobConfigTypedDict]
+        ] = None,
+        name: Optional[str] = None,
+        origin: Optional[models.ExportOrigin] = None,
+        run_now: Optional[bool] = None,
+        run_window: Optional[
+            Union[models.ExportRunWindow, models.ExportRunWindowTypedDict]
+        ] = None,
+        schedule: Optional[
+            Union[models.ExportSchedule, models.ExportScheduleTypedDict]
+        ] = None,
+        source_config: Optional[
+            Union[models.ExportSourceConfig, models.ExportSourceConfigTypedDict]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -374,12 +457,30 @@ class ScheduledTasks(BaseSDK):
         r"""Create scheduled task
 
         Use when setting up recurring data exports or other scheduled jobs. Ideal for report generation or syncing data on a schedule.
+        connection_id is optional. Without it the export is written to a Flexprice-managed bucket (managed_copy=true) and downloaded from the console; job_config may then only set export_metadata_fields and compression. job_config is required when connection_id is set.
+        interval is hourly, daily, weekly, monthly or manual; 15MIN, 30MIN and custom are retired and rejected; a pre-existing export may still report one. Clients should tolerate new values. schedule ({hour, minute, day_of_week 0 (Sunday) to 6 (Saturday), day_of_month 1-28, timezone}) is required for weekly and monthly, optional for hourly and daily, and not allowed for manual; timezone is an IANA name and is required inside schedule. Weekly schedules require day_of_week and monthly schedules require day_of_month; each is rejected for other intervals. A schedule time that daylight saving skips or repeats in its timezone (for example 02:30 or 01:30 America/Los_Angeles) is rejected for daily, weekly and monthly exports.
+        Window = the previous full period before the scheduled time, in the schedule's timezone; weekly = the previous full ISO week (Monday 00:00 to the following Monday 00:00) whatever day_of_week is, so a Sunday run covers the week that ended six days earlier; monthly = previous calendar month; manual = previous UTC day unless a window is given.
+        email_config recipients are allowed only for daily, weekly, monthly and manual exports; hourly rejects them.
+        entity_type report or analytics_view exports a predefined report or a saved view and requires source_config ({report_key, report_params} for report, {view_id} for analytics_view); source_config cannot be changed later. Clients should tolerate new entity_type values.
+        origin is console (default) or customers_page; customers_page requires customer_filter. customer_filter inside source_config limits the export to matching customers, needs origin customers_page, and is allowed for customers, wallet_ledger, invoice, credit_topups, credit_usage and usage_analytics exports and for reports with a customer dimension; entity_type customers requires it. Until customer filtered exports are enabled for the deployment, customer_filter and entity_type customers return 400.
+        An empty customer_filter exports published customers only; add a status filter to include archived ones. Supported customer_filter fields are filters, metadata, email, billing_entity_id and status; unknown fields and customer id lists are rejected, and limit, offset and sort are ignored.
+        A customers export is a snapshot of the customer list at run time and ignores the run window; it allows interval daily, weekly, monthly or manual.
+        run_now (manual exports only) starts a run right after creation, optionally over run_window; the response then carries run.workflow_id. If the run cannot start, the request fails and the export is deleted best-effort; if that delete fails, the error names the export id.
+        source_config is required for report and analytics_view exports and for customers exports; other entity types accept only customer_filter in it, and only when it is allowed for them. run_window needs both start_time and end_time.
+        Report sources allow interval daily, weekly, monthly or manual; schedule is required unless manual. The window is the period before the scheduled time's date in the schedule's timezone, as whole UTC days (a Dec 1 00:30 Asia/Kolkata monthly run covers November UTC), and a custom run window must be whole UTC days and its end is exclusive (Nov 1 to Nov 10 excludes Nov 10). A timeseries report grain (or the report's default grain) may not be coarser than the interval: week or month on daily and month on weekly are rejected. export_metadata_fields is not allowed. These exports also need analytics read access.
 
-        :param connection_id:
         :param entity_type:
         :param interval:
-        :param job_config:
+        :param connection_id:
+        :param email_config:
         :param enabled:
+        :param job_config:
+        :param name:
+        :param origin:
+        :param run_now: Manual exports only; starts a run right after creation.
+        :param run_window:
+        :param schedule:
+        :param source_config:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -397,10 +498,27 @@ class ScheduledTasks(BaseSDK):
 
         request = models.CreateScheduledTaskRequest(
             connection_id=connection_id,
+            email_config=utils.get_pydantic_model(
+                email_config, Optional[models.ExportEmailConfig]
+            ),
             enabled=enabled,
             entity_type=entity_type,
             interval=interval,
-            job_config=utils.get_pydantic_model(job_config, models.S3JobConfig),
+            job_config=utils.get_pydantic_model(
+                job_config, Optional[models.S3JobConfig]
+            ),
+            name=name,
+            origin=origin,
+            run_now=run_now,
+            run_window=utils.get_pydantic_model(
+                run_window, Optional[models.ExportRunWindow]
+            ),
+            schedule=utils.get_pydantic_model(
+                schedule, Optional[models.ExportSchedule]
+            ),
+            source_config=utils.get_pydantic_model(
+                source_config, Optional[models.ExportSourceConfig]
+            ),
         )
 
         req = self._build_request_async(
@@ -474,6 +592,188 @@ class ScheduledTasks(BaseSDK):
             "Unexpected response received", http_res
         )
 
+    def get_scheduled_task_capabilities(
+        self,
+        *,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ScheduledTaskCapabilitiesResponse:
+        r"""Get scheduled task capabilities
+
+        Use when building the export form to learn whether email delivery is available and the recipient limit.
+
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+        req = self._build_request(
+            method="GET",
+            path="/tasks/scheduled/capabilities",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=None,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getScheduledTaskCapabilities",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Scheduled Tasks"],
+                extensions={"x-scope": "read"},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.ScheduledTaskCapabilitiesResponse, http_res
+            )
+        if utils.match_response(http_res, "500", "application/json"):
+            response_data = unmarshal_json_response(
+                models.errors.ErrorResponseData, http_res
+            )
+            raise models.errors.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise models.errors.FlexpriceDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise models.errors.FlexpriceDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+
+        raise models.errors.FlexpriceDefaultError(
+            "Unexpected response received", http_res
+        )
+
+    async def get_scheduled_task_capabilities_async(
+        self,
+        *,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ScheduledTaskCapabilitiesResponse:
+        r"""Get scheduled task capabilities
+
+        Use when building the export form to learn whether email delivery is available and the recipient limit.
+
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+        req = self._build_request_async(
+            method="GET",
+            path="/tasks/scheduled/capabilities",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=None,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getScheduledTaskCapabilities",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Scheduled Tasks"],
+                extensions={"x-scope": "read"},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.ScheduledTaskCapabilitiesResponse, http_res
+            )
+        if utils.match_response(http_res, "500", "application/json"):
+            response_data = unmarshal_json_response(
+                models.errors.ErrorResponseData, http_res
+            )
+            raise models.errors.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise models.errors.FlexpriceDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise models.errors.FlexpriceDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+
+        raise models.errors.FlexpriceDefaultError(
+            "Unexpected response received", http_res
+        )
+
     def get_scheduled_task(
         self,
         *,
@@ -486,6 +786,7 @@ class ScheduledTasks(BaseSDK):
         r"""Get scheduled task
 
         Use when you need to load a single scheduled task (e.g. to show details in a UI or check its configuration).
+        report and analytics_view exports need analytics read access; without it this returns 403.
 
         :param id: Scheduled Task ID
         :param retries: Override the default retry configuration for this method
@@ -550,7 +851,7 @@ class ScheduledTasks(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ScheduledTaskResponse, http_res)
-        if utils.match_response(http_res, ["400", "404"], "application/json"):
+        if utils.match_response(http_res, ["400", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(
                 models.errors.ErrorResponseData, http_res
             )
@@ -587,6 +888,7 @@ class ScheduledTasks(BaseSDK):
         r"""Get scheduled task
 
         Use when you need to load a single scheduled task (e.g. to show details in a UI or check its configuration).
+        report and analytics_view exports need analytics read access; without it this returns 403.
 
         :param id: Scheduled Task ID
         :param retries: Override the default retry configuration for this method
@@ -651,7 +953,7 @@ class ScheduledTasks(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ScheduledTaskResponse, http_res)
-        if utils.match_response(http_res, ["400", "404"], "application/json"):
+        if utils.match_response(http_res, ["400", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(
                 models.errors.ErrorResponseData, http_res
             )
@@ -680,7 +982,14 @@ class ScheduledTasks(BaseSDK):
         self,
         *,
         id: str,
-        enabled: bool,
+        email_config: Optional[
+            Union[models.ExportEmailConfig, models.ExportEmailConfigTypedDict]
+        ] = None,
+        enabled: Optional[bool] = None,
+        name: Optional[str] = None,
+        schedule: Optional[
+            Union[models.ExportSchedule, models.ExportScheduleTypedDict]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -688,10 +997,14 @@ class ScheduledTasks(BaseSDK):
     ) -> models.ScheduledTaskResponse:
         r"""Update a scheduled task
 
-        Use when pausing or resuming a scheduled task. Only the enabled field can be changed.
+        Use when pausing, resuming, renaming, rescheduling or changing the email recipients of a scheduled task. Send at least one of enabled, name, schedule or email_config. Email recipients are rejected for hourly exports.
+        Changing schedule.timezone (an export without a schedule runs in UTC) is rejected once the export has a completed run; create a new export instead. A schedule time that daylight saving skips in its timezone is rejected for daily, weekly and monthly exports.
 
         :param id: Scheduled Task ID
+        :param email_config:
         :param enabled:
+        :param name:
+        :param schedule:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -710,7 +1023,14 @@ class ScheduledTasks(BaseSDK):
         request = models.UpdateScheduledTaskRequestRequest(
             id=id,
             body=models.UpdateScheduledTaskRequest(
+                email_config=utils.get_pydantic_model(
+                    email_config, Optional[models.ExportEmailConfig]
+                ),
                 enabled=enabled,
+                name=name,
+                schedule=utils.get_pydantic_model(
+                    schedule, Optional[models.ExportSchedule]
+                ),
             ),
         )
 
@@ -789,7 +1109,14 @@ class ScheduledTasks(BaseSDK):
         self,
         *,
         id: str,
-        enabled: bool,
+        email_config: Optional[
+            Union[models.ExportEmailConfig, models.ExportEmailConfigTypedDict]
+        ] = None,
+        enabled: Optional[bool] = None,
+        name: Optional[str] = None,
+        schedule: Optional[
+            Union[models.ExportSchedule, models.ExportScheduleTypedDict]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -797,10 +1124,14 @@ class ScheduledTasks(BaseSDK):
     ) -> models.ScheduledTaskResponse:
         r"""Update a scheduled task
 
-        Use when pausing or resuming a scheduled task. Only the enabled field can be changed.
+        Use when pausing, resuming, renaming, rescheduling or changing the email recipients of a scheduled task. Send at least one of enabled, name, schedule or email_config. Email recipients are rejected for hourly exports.
+        Changing schedule.timezone (an export without a schedule runs in UTC) is rejected once the export has a completed run; create a new export instead. A schedule time that daylight saving skips in its timezone is rejected for daily, weekly and monthly exports.
 
         :param id: Scheduled Task ID
+        :param email_config:
         :param enabled:
+        :param name:
+        :param schedule:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -819,7 +1150,14 @@ class ScheduledTasks(BaseSDK):
         request = models.UpdateScheduledTaskRequestRequest(
             id=id,
             body=models.UpdateScheduledTaskRequest(
+                email_config=utils.get_pydantic_model(
+                    email_config, Optional[models.ExportEmailConfig]
+                ),
                 enabled=enabled,
+                name=name,
+                schedule=utils.get_pydantic_model(
+                    schedule, Optional[models.ExportSchedule]
+                ),
             ),
         )
 
@@ -1111,6 +1449,9 @@ class ScheduledTasks(BaseSDK):
         r"""Trigger force run
 
         Use when you need to run a scheduled export immediately (e.g. on-demand report or catch-up). Supports optional custom time range.
+        Without a requested time range, manual exports and exports with a schedule omit start_time and end_time from the response; other exports return the calculated range.
+        Returns 400 when the export is paused (enabled is false); turn it on first.
+        A custom window's end_time is exclusive: a window from Nov 1 to Nov 10 excludes Nov 10. A customers export is a snapshot of the customer list and ignores the window.
 
         :param id: Scheduled Task ID
         :param customer_external_ids: Limits a wallet_ledger export to these customers; empty means every customer.
@@ -1230,6 +1571,9 @@ class ScheduledTasks(BaseSDK):
         r"""Trigger force run
 
         Use when you need to run a scheduled export immediately (e.g. on-demand report or catch-up). Supports optional custom time range.
+        Without a requested time range, manual exports and exports with a schedule omit start_time and end_time from the response; other exports return the calculated range.
+        Returns 400 when the export is paused (enabled is false); turn it on first.
+        A custom window's end_time is exclusive: a window from Nov 1 to Nov 10 excludes Nov 10. A customers export is a snapshot of the customer list and ignores the window.
 
         :param id: Scheduled Task ID
         :param customer_external_ids: Limits a wallet_ledger export to these customers; empty means every customer.

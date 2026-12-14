@@ -50,6 +50,7 @@ if TYPE_CHECKING:
     from flexprice.products import Products
     from flexprice.rbac import Rbac
     from flexprice.refunds import Refunds
+    from flexprice.revenue_recognition import RevenueRecognition
     from flexprice.revenue_reports import RevenueReports
     from flexprice.scheduled_tasks import ScheduledTasks
     from flexprice.secrets import Secrets
@@ -103,6 +104,7 @@ class Flexprice(BaseSDK):
     products: "Products"
     rbac: "Rbac"
     refunds: "Refunds"
+    revenue_recognition: "RevenueRecognition"
     revenue_reports: "RevenueReports"
     scheduled_tasks: "ScheduledTasks"
     secrets: "Secrets"
@@ -155,6 +157,7 @@ class Flexprice(BaseSDK):
         "products": ("flexprice.products", "Products"),
         "rbac": ("flexprice.rbac", "Rbac"),
         "refunds": ("flexprice.refunds", "Refunds"),
+        "revenue_recognition": ("flexprice.revenue_recognition", "RevenueRecognition"),
         "revenue_reports": ("flexprice.revenue_reports", "RevenueReports"),
         "scheduled_tasks": ("flexprice.scheduled_tasks", "ScheduledTasks"),
         "secrets": ("flexprice.secrets", "Secrets"),
