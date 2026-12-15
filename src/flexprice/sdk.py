@@ -60,6 +60,7 @@ if TYPE_CHECKING:
     from flexprice.tax_associations import TaxAssociations
     from flexprice.tax_rates import TaxRates
     from flexprice.tenants import Tenants
+    from flexprice.transactions import Transactions
     from flexprice.usage_records import UsageRecords
     from flexprice.users import Users
     from flexprice.wallets import Wallets
@@ -114,6 +115,7 @@ class Flexprice(BaseSDK):
     tax_associations: "TaxAssociations"
     tax_rates: "TaxRates"
     tenants: "Tenants"
+    transactions: "Transactions"
     usage_records: "UsageRecords"
     users: "Users"
     wallets: "Wallets"
@@ -167,6 +169,7 @@ class Flexprice(BaseSDK):
         "tax_associations": ("flexprice.tax_associations", "TaxAssociations"),
         "tax_rates": ("flexprice.tax_rates", "TaxRates"),
         "tenants": ("flexprice.tenants", "Tenants"),
+        "transactions": ("flexprice.transactions", "Transactions"),
         "usage_records": ("flexprice.usage_records", "UsageRecords"),
         "users": ("flexprice.users", "Users"),
         "wallets": ("flexprice.wallets", "Wallets"),

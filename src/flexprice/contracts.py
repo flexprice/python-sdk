@@ -325,7 +325,7 @@ class Contracts(BaseSDK):
     def upload_contract(
         self,
         *,
-        file: Union[models.File, models.FileTypedDict],
+        file: Union[models.UploadContractFile, models.UploadContractFileTypedDict],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -352,7 +352,7 @@ class Contracts(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.UploadContractRequest(
-            file=utils.get_pydantic_model(file, models.File),
+            file=utils.get_pydantic_model(file, models.UploadContractFile),
         )
 
         req = self._build_request(
@@ -429,7 +429,7 @@ class Contracts(BaseSDK):
     async def upload_contract_async(
         self,
         *,
-        file: Union[models.File, models.FileTypedDict],
+        file: Union[models.UploadContractFile, models.UploadContractFileTypedDict],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -456,7 +456,7 @@ class Contracts(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.UploadContractRequest(
-            file=utils.get_pydantic_model(file, models.File),
+            file=utils.get_pydantic_model(file, models.UploadContractFile),
         )
 
         req = self._build_request_async(
