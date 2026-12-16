@@ -262,6 +262,12 @@ class ScheduledTasks(BaseSDK):
         entity_type: models.ScheduledTaskEntityType,
         interval: models.ScheduledTaskInterval,
         connection_id: Optional[str] = None,
+        destinations: Optional[
+            Union[
+                Iterable[models.ExportDestination],
+                Iterable[models.ExportDestinationTypedDict],
+            ]
+        ] = None,
         email_config: Optional[
             Union[models.ExportEmailConfig, models.ExportEmailConfigTypedDict]
         ] = None,
@@ -304,6 +310,7 @@ class ScheduledTasks(BaseSDK):
         :param entity_type:
         :param interval:
         :param connection_id:
+        :param destinations: Storage targets; excludes connection_id.
         :param email_config:
         :param enabled:
         :param job_config:
@@ -330,6 +337,9 @@ class ScheduledTasks(BaseSDK):
 
         request = models.CreateScheduledTaskRequest(
             connection_id=connection_id,
+            destinations=utils.get_pydantic_model(
+                destinations, Optional[List[models.ExportDestination]]
+            ),
             email_config=utils.get_pydantic_model(
                 email_config, Optional[models.ExportEmailConfig]
             ),
@@ -430,6 +440,12 @@ class ScheduledTasks(BaseSDK):
         entity_type: models.ScheduledTaskEntityType,
         interval: models.ScheduledTaskInterval,
         connection_id: Optional[str] = None,
+        destinations: Optional[
+            Union[
+                Iterable[models.ExportDestination],
+                Iterable[models.ExportDestinationTypedDict],
+            ]
+        ] = None,
         email_config: Optional[
             Union[models.ExportEmailConfig, models.ExportEmailConfigTypedDict]
         ] = None,
@@ -472,6 +488,7 @@ class ScheduledTasks(BaseSDK):
         :param entity_type:
         :param interval:
         :param connection_id:
+        :param destinations: Storage targets; excludes connection_id.
         :param email_config:
         :param enabled:
         :param job_config:
@@ -498,6 +515,9 @@ class ScheduledTasks(BaseSDK):
 
         request = models.CreateScheduledTaskRequest(
             connection_id=connection_id,
+            destinations=utils.get_pydantic_model(
+                destinations, Optional[List[models.ExportDestination]]
+            ),
             email_config=utils.get_pydantic_model(
                 email_config, Optional[models.ExportEmailConfig]
             ),
@@ -982,6 +1002,12 @@ class ScheduledTasks(BaseSDK):
         self,
         *,
         id: str,
+        destinations: Optional[
+            Union[
+                Iterable[models.ExportDestination],
+                Iterable[models.ExportDestinationTypedDict],
+            ]
+        ] = None,
         email_config: Optional[
             Union[models.ExportEmailConfig, models.ExportEmailConfigTypedDict]
         ] = None,
@@ -1001,6 +1027,7 @@ class ScheduledTasks(BaseSDK):
         Changing schedule.timezone (an export without a schedule runs in UTC) is rejected once the export has a completed run; create a new export instead. A schedule time that daylight saving skips in its timezone is rejected for daily, weekly and monthly exports.
 
         :param id: Scheduled Task ID
+        :param destinations: Nil keeps; empty uses Flexprice storage.
         :param email_config:
         :param enabled:
         :param name:
@@ -1023,6 +1050,9 @@ class ScheduledTasks(BaseSDK):
         request = models.UpdateScheduledTaskRequestRequest(
             id=id,
             body=models.UpdateScheduledTaskRequest(
+                destinations=utils.get_pydantic_model(
+                    destinations, Optional[List[models.ExportDestination]]
+                ),
                 email_config=utils.get_pydantic_model(
                     email_config, Optional[models.ExportEmailConfig]
                 ),
@@ -1109,6 +1139,12 @@ class ScheduledTasks(BaseSDK):
         self,
         *,
         id: str,
+        destinations: Optional[
+            Union[
+                Iterable[models.ExportDestination],
+                Iterable[models.ExportDestinationTypedDict],
+            ]
+        ] = None,
         email_config: Optional[
             Union[models.ExportEmailConfig, models.ExportEmailConfigTypedDict]
         ] = None,
@@ -1128,6 +1164,7 @@ class ScheduledTasks(BaseSDK):
         Changing schedule.timezone (an export without a schedule runs in UTC) is rejected once the export has a completed run; create a new export instead. A schedule time that daylight saving skips in its timezone is rejected for daily, weekly and monthly exports.
 
         :param id: Scheduled Task ID
+        :param destinations: Nil keeps; empty uses Flexprice storage.
         :param email_config:
         :param enabled:
         :param name:
@@ -1150,6 +1187,9 @@ class ScheduledTasks(BaseSDK):
         request = models.UpdateScheduledTaskRequestRequest(
             id=id,
             body=models.UpdateScheduledTaskRequest(
+                destinations=utils.get_pydantic_model(
+                    destinations, Optional[List[models.ExportDestination]]
+                ),
                 email_config=utils.get_pydantic_model(
                     email_config, Optional[models.ExportEmailConfig]
                 ),
