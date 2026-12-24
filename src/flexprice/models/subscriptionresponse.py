@@ -31,6 +31,7 @@ from .subscriptionphaseresponse import (
     SubscriptionPhaseResponse,
     SubscriptionPhaseResponseTypedDict,
 )
+from .subscriptionpricingmode import SubscriptionPricingMode
 from .subscriptionstatus import SubscriptionStatus
 from .subscriptiontype import SubscriptionType
 from datetime import datetime
@@ -142,6 +143,8 @@ class SubscriptionResponseTypedDict(TypedDict):
     line_items: NotRequired[List[SubscriptionSubscriptionLineItemTypedDict]]
     lookup_key: NotRequired[str]
     r"""LookupKey is the key used to lookup the subscription in our system"""
+    markup_percent: NotRequired[str]
+    r"""MarkupPercent is the percentage added to the plan's usage prices. Nil means no markup."""
     metadata: NotRequired[Dict[str, str]]
     overage_factor: NotRequired[str]
     r"""OverageFactor is a multiplier applied to usage beyond the commitment amount"""
@@ -161,6 +164,7 @@ class SubscriptionResponseTypedDict(TypedDict):
     plan: NotRequired[PlanResponseTypedDict]
     plan_id: NotRequired[str]
     r"""PlanID is the identifier for the plan in our system"""
+    pricing_mode: NotRequired[SubscriptionPricingMode]
     proration_behavior: NotRequired[ProrationBehavior]
     settings: NotRequired[SettingsOverrideTypedDict]
     start_date: NotRequired[datetime]
@@ -297,6 +301,9 @@ class SubscriptionResponse(BaseModel):
     lookup_key: Optional[str] = None
     r"""LookupKey is the key used to lookup the subscription in our system"""
 
+    markup_percent: Optional[str] = None
+    r"""MarkupPercent is the percentage added to the plan's usage prices. Nil means no markup."""
+
     metadata: Optional[Dict[str, str]] = None
 
     overage_factor: Optional[str] = None
@@ -332,6 +339,8 @@ class SubscriptionResponse(BaseModel):
 
     plan_id: Optional[str] = None
     r"""PlanID is the identifier for the plan in our system"""
+
+    pricing_mode: Optional[SubscriptionPricingMode] = None
 
     proration_behavior: Optional[ProrationBehavior] = None
 
@@ -408,6 +417,7 @@ class SubscriptionResponse(BaseModel):
                 "line_item_grouping",
                 "line_items",
                 "lookup_key",
+                "markup_percent",
                 "metadata",
                 "overage_factor",
                 "parent_subscription_id",
@@ -420,6 +430,7 @@ class SubscriptionResponse(BaseModel):
                 "phases",
                 "plan",
                 "plan_id",
+                "pricing_mode",
                 "proration_behavior",
                 "settings",
                 "start_date",

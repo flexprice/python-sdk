@@ -44,6 +44,8 @@ class InvoiceLineItemResponseTypedDict(TypedDict):
     r"""invoice_level_discount is the discount amount in invoice currency applied to all line items on the invoice."""
     line_item_discount: NotRequired[str]
     r"""line_item_discount is the discount amount in invoice currency applied directly to this line item."""
+    line_item_ids: NotRequired[List[str]]
+    r"""line_item_ids are the line_items combined into this row; set only on combined rows of grouped_line_items"""
     metadata: NotRequired[Dict[str, str]]
     meter_display_name: NotRequired[str]
     meter_id: NotRequired[str]
@@ -122,6 +124,9 @@ class InvoiceLineItemResponse(BaseModel):
     line_item_discount: Optional[str] = None
     r"""line_item_discount is the discount amount in invoice currency applied directly to this line item."""
 
+    line_item_ids: Optional[List[str]] = None
+    r"""line_item_ids are the line_items combined into this row; set only on combined rows of grouped_line_items"""
+
     metadata: Optional[Dict[str, str]] = None
 
     meter_display_name: Optional[str] = None
@@ -198,6 +203,7 @@ class InvoiceLineItemResponse(BaseModel):
                 "invoice_id",
                 "invoice_level_discount",
                 "line_item_discount",
+                "line_item_ids",
                 "metadata",
                 "meter_display_name",
                 "meter_id",

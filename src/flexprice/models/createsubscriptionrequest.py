@@ -55,6 +55,7 @@ from .subscriptionphasecreaterequest import (
     SubscriptionPhaseCreateRequest,
     SubscriptionPhaseCreateRequestTypedDict,
 )
+from .subscriptionpricingmode import SubscriptionPricingMode
 from .subscriptionstatus import SubscriptionStatus
 from .taxrateoverride import TaxRateOverride, TaxRateOverrideTypedDict
 from datetime import datetime
@@ -118,15 +119,10 @@ class CreateSubscriptionRequestTypedDict(TypedDict):
     """
     gateway_payment_method_id: NotRequired[str]
     include_price_ids: NotRequired[List[str]]
-    r"""IncludePriceIDs selects which plan prices to attach. Nil/omitted attaches matching-cadence
-    prices plus ONETIME; [] attaches none (LineItems extras still apply); a non-empty list
-    attaches only those IDs. Each listed ID must belong to the plan, match the subscription
-    currency, and have a cadence that equals or strictly divides the subscription cadence.
-    Pointer-slice distinguishes nil from [].
-    NOTE: no `dive,required` on this tag — swaggo misinterprets `required`
-    inside `dive` as marking the whole field required, which then shows up
-    in the OpenAPI schema and breaks callers that omit the field. Per-element
-    non-emptiness is enforced explicitly in Validate() below.
+    r"""IncludePriceIDs selects plan prices to attach. Omitted: those whose billing_period and billing_period_count
+    both match the subscription, plus ONETIME. []: none; line_items still apply. A list: only those IDs, each
+    from the plan, in the subscription currency, on a cadence that equals, divides or is a whole multiple of
+    the subscription's. No `dive,required` tag: swaggo would mark the whole field required.
     """
     inheritance: NotRequired[SubscriptionInheritanceConfigTypedDict]
     line_item_commitments: NotRequired[Dict[str, LineItemCommitmentConfigTypedDict]]
@@ -137,6 +133,10 @@ class CreateSubscriptionRequestTypedDict(TypedDict):
     line_items: NotRequired[List[CreateSubscriptionLineItemRequestTypedDict]]
     r"""LineItems are extra (non-plan) line items added at creation."""
     lookup_key: NotRequired[str]
+    markup_percent: NotRequired[str]
+    r"""MarkupPercent raises every usage price from the plan by this percentage for this subscription.
+    Greater than 0 and at most 1000, with at most 2 decimal places. Cannot be used with phases.
+    """
     metadata: NotRequired[Dict[str, str]]
     overage_factor: NotRequired[str]
     r"""Deprecated: use POST /commitments instead."""
@@ -150,6 +150,7 @@ class CreateSubscriptionRequestTypedDict(TypedDict):
     payment_terms_type: NotRequired[PaymentTermsType]
     r"""DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH."""
     phases: NotRequired[List[SubscriptionPhaseCreateRequestTypedDict]]
+    pricing_mode: NotRequired[SubscriptionPricingMode]
     proration_behavior: NotRequired[ProrationBehavior]
     settings: NotRequired[SettingsOverrideTypedDict]
     start_date: NotRequired[datetime]
@@ -228,15 +229,10 @@ class CreateSubscriptionRequest(BaseModel):
     gateway_payment_method_id: Optional[str] = None
 
     include_price_ids: Optional[List[str]] = None
-    r"""IncludePriceIDs selects which plan prices to attach. Nil/omitted attaches matching-cadence
-    prices plus ONETIME; [] attaches none (LineItems extras still apply); a non-empty list
-    attaches only those IDs. Each listed ID must belong to the plan, match the subscription
-    currency, and have a cadence that equals or strictly divides the subscription cadence.
-    Pointer-slice distinguishes nil from [].
-    NOTE: no `dive,required` on this tag — swaggo misinterprets `required`
-    inside `dive` as marking the whole field required, which then shows up
-    in the OpenAPI schema and breaks callers that omit the field. Per-element
-    non-emptiness is enforced explicitly in Validate() below.
+    r"""IncludePriceIDs selects plan prices to attach. Omitted: those whose billing_period and billing_period_count
+    both match the subscription, plus ONETIME. []: none; line_items still apply. A list: only those IDs, each
+    from the plan, in the subscription currency, on a cadence that equals, divides or is a whole multiple of
+    the subscription's. No `dive,required` tag: swaggo would mark the whole field required.
     """
 
     inheritance: Optional[SubscriptionInheritanceConfig] = None
@@ -253,6 +249,11 @@ class CreateSubscriptionRequest(BaseModel):
     r"""LineItems are extra (non-plan) line items added at creation."""
 
     lookup_key: Optional[str] = None
+
+    markup_percent: Optional[str] = None
+    r"""MarkupPercent raises every usage price from the plan by this percentage for this subscription.
+    Greater than 0 and at most 1000, with at most 2 decimal places. Cannot be used with phases.
+    """
 
     metadata: Optional[Dict[str, str]] = None
 
@@ -280,6 +281,8 @@ class CreateSubscriptionRequest(BaseModel):
     r"""DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH."""
 
     phases: Optional[List[SubscriptionPhaseCreateRequest]] = None
+
+    pricing_mode: Optional[SubscriptionPricingMode] = None
 
     proration_behavior: Optional[ProrationBehavior] = None
 
@@ -335,6 +338,7 @@ class CreateSubscriptionRequest(BaseModel):
                 "line_item_grouping",
                 "line_items",
                 "lookup_key",
+                "markup_percent",
                 "metadata",
                 "overage_factor",
                 "override_entitlements",
@@ -344,6 +348,7 @@ class CreateSubscriptionRequest(BaseModel):
                 "payment_terms_days",
                 "payment_terms_type",
                 "phases",
+                "pricing_mode",
                 "proration_behavior",
                 "settings",
                 "start_date",

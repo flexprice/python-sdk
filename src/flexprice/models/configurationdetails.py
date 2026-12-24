@@ -5,6 +5,7 @@ from .planchangescheduledetails import (
     PlanChangeScheduleDetails,
     PlanChangeScheduleDetailsTypedDict,
 )
+from .submodifymarkupparams import SubModifyMarkupParams, SubModifyMarkupParamsTypedDict
 from flexprice.types import BaseModel, UNSET_SENTINEL
 from pydantic import model_serializer
 from typing import Optional
@@ -12,15 +13,18 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class ConfigurationDetailsTypedDict(TypedDict):
+    markup_change: NotRequired[SubModifyMarkupParamsTypedDict]
     plan_change: NotRequired[PlanChangeScheduleDetailsTypedDict]
 
 
 class ConfigurationDetails(BaseModel):
+    markup_change: Optional[SubModifyMarkupParams] = None
+
     plan_change: Optional[PlanChangeScheduleDetails] = None
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["plan_change"])
+        optional_fields = set(["markup_change", "plan_change"])
         serialized = handler(self)
         m = {}
 

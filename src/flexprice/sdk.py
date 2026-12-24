@@ -64,6 +64,9 @@ if TYPE_CHECKING:
     from flexprice.usage_records import UsageRecords
     from flexprice.users import Users
     from flexprice.wallets import Wallets
+    from flexprice.workflow import Workflow
+    from flexprice.workflow_actions import WorkflowActions
+    from flexprice.workflow_runs import WorkflowRuns
     from flexprice.workflows import Workflows
 
 
@@ -119,6 +122,9 @@ class Flexprice(BaseSDK):
     usage_records: "UsageRecords"
     users: "Users"
     wallets: "Wallets"
+    workflow: "Workflow"
+    workflow_actions: "WorkflowActions"
+    workflow_runs: "WorkflowRuns"
     workflows: "Workflows"
     _sub_sdk_map = {
         "accounting_periods": ("flexprice.accounting_periods", "AccountingPeriods"),
@@ -173,6 +179,9 @@ class Flexprice(BaseSDK):
         "usage_records": ("flexprice.usage_records", "UsageRecords"),
         "users": ("flexprice.users", "Users"),
         "wallets": ("flexprice.wallets", "Wallets"),
+        "workflow": ("flexprice.workflow", "Workflow"),
+        "workflow_actions": ("flexprice.workflow_actions", "WorkflowActions"),
+        "workflow_runs": ("flexprice.workflow_runs", "WorkflowRuns"),
         "workflows": ("flexprice.workflows", "Workflows"),
     }
 

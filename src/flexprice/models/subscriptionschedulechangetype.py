@@ -7,6 +7,7 @@ from typing import Literal, Union
 
 SubscriptionScheduleChangeType = Union[
     Literal[
+        "markup_change",
         "plan_change",
         "cancellation",
     ],

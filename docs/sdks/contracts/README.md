@@ -9,6 +9,7 @@
 * [get_contract](#get_contract) - Get contract
 * [activate_contract](#activate_contract) - Activate contract
 * [complete_contract_draft](#complete_contract_draft) - Complete draft contract
+* [get_contract_document](#get_contract_document) - Get contract document
 * [get_contract_review](#get_contract_review) - Get contract review
 * [save_contract_review_step](#save_contract_review_step) - Save contract review step
 
@@ -256,6 +257,47 @@ with Flexprice(
 | Error Type                          | Status Code                         | Content Type                        |
 | ----------------------------------- | ----------------------------------- | ----------------------------------- |
 | models.errors.ErrorResponse         | 400, 404                            | application/json                    |
+| models.errors.ErrorResponse         | 500                                 | application/json                    |
+| models.errors.FlexpriceDefaultError | 4XX, 5XX                            | \*/\*                               |
+
+## get_contract_document
+
+Use to open or download the file a contract was uploaded from, exactly as it was uploaded. Contracts that were not uploaded have none.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="getContractDocument" method="get" path="/contracts/{id}/document" -->
+```python
+from flexprice import Flexprice
+
+
+with Flexprice(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as f_client:
+
+    res = f_client.contracts.get_contract_document(id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | Contract ID                                                         |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.GetContractDocumentResponse](../../models/getcontractdocumentresponse.md)**
+
+### Errors
+
+| Error Type                          | Status Code                         | Content Type                        |
+| ----------------------------------- | ----------------------------------- | ----------------------------------- |
+| models.errors.ErrorResponse         | 404                                 | application/json                    |
 | models.errors.ErrorResponse         | 500                                 | application/json                    |
 | models.errors.FlexpriceDefaultError | 4XX, 5XX                            | \*/\*                               |
 

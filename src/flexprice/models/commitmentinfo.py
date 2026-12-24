@@ -10,8 +10,12 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class CommitmentInfoTypedDict(TypedDict):
+    allocated_commitment_cost: NotRequired[str]
+    r"""AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost."""
     amount: NotRequired[str]
     r"""Amount is the commitment amount (v1), or computed_commitment_utilized_amount + computed_true_up_amount (v2)."""
+    committed_amount: NotRequired[str]
+    committed_quantity: NotRequired[str]
     computed_commitment_utilized_amount: NotRequired[str]
     computed_commitment_utilized_quantity: NotRequired[str]
     r"""Usage units behind the computed amounts: usage a billing-terms commitment covers counts as utilized at no
@@ -29,11 +33,20 @@ class CommitmentInfoTypedDict(TypedDict):
     r"""Only used for quantity-based commitments"""
     true_up_enabled: NotRequired[bool]
     type: NotRequired[CommitmentType]
+    unused_amount: NotRequired[str]
+    unused_quantity: NotRequired[str]
 
 
 class CommitmentInfo(BaseModel):
+    allocated_commitment_cost: Optional[str] = None
+    r"""AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost."""
+
     amount: Optional[str] = None
     r"""Amount is the commitment amount (v1), or computed_commitment_utilized_amount + computed_true_up_amount (v2)."""
+
+    committed_amount: Optional[str] = None
+
+    committed_quantity: Optional[str] = None
 
     computed_commitment_utilized_amount: Optional[str] = None
 
@@ -64,11 +77,18 @@ class CommitmentInfo(BaseModel):
 
     type: Optional[CommitmentType] = None
 
+    unused_amount: Optional[str] = None
+
+    unused_quantity: Optional[str] = None
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "allocated_commitment_cost",
                 "amount",
+                "committed_amount",
+                "committed_quantity",
                 "computed_commitment_utilized_amount",
                 "computed_commitment_utilized_quantity",
                 "computed_overage_amount",
@@ -81,6 +101,8 @@ class CommitmentInfo(BaseModel):
                 "quantity",
                 "true_up_enabled",
                 "type",
+                "unused_amount",
+                "unused_quantity",
             ]
         )
         serialized = handler(self)

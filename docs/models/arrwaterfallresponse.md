@@ -1,0 +1,14 @@
+# ArrWaterfallResponse
+
+
+## Fields
+
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `as_of`                                                                      | *Optional[str]*                                                              | :heavy_minus_sign:                                                           | N/A                                                                          |
+| `currencies`                                                                 | List[*str*]                                                                  | :heavy_minus_sign:                                                           | N/A                                                                          |
+| `currency`                                                                   | *Optional[str]*                                                              | :heavy_minus_sign:                                                           | N/A                                                                          |
+| `items`                                                                      | List[[models.ArrWaterfallItem](../models/arrwaterfallitem.md)]               | :heavy_minus_sign:                                                           | N/A                                                                          |
+| `pagination`                                                                 | [Optional[models.PaginationResponse]](../models/paginationresponse.md)       | :heavy_minus_sign:                                                           | N/A                                                                          |
+| `status`                                                                     | [Optional[models.ARRWaterfallStatus]](../models/arrwaterfallstatus.md)       | :heavy_minus_sign:                                                           | N/A                                                                          |
+| `totals`                                                                     | List[[models.ArrWaterfallPeriodTotal](../models/arrwaterfallperiodtotal.md)] | :heavy_minus_sign:                                                           | N/A                                                                          |

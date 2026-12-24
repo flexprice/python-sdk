@@ -30,6 +30,7 @@ from .subscriptionphaseresponse import (
     SubscriptionPhaseResponse,
     SubscriptionPhaseResponseTypedDict,
 )
+from .subscriptionpricingmode import SubscriptionPricingMode
 from .subscriptionstatus import SubscriptionStatus
 from .subscriptiontype import SubscriptionType
 from datetime import datetime
@@ -130,6 +131,8 @@ class SubscriptionResponseV2TypedDict(TypedDict):
     """
     lookup_key: NotRequired[str]
     r"""LookupKey is the key used to lookup the subscription in our system"""
+    markup_percent: NotRequired[str]
+    r"""MarkupPercent is the percentage added to the plan's usage prices. Nil means no markup."""
     metadata: NotRequired[Dict[str, str]]
     overage_factor: NotRequired[str]
     r"""OverageFactor is a multiplier applied to usage beyond the commitment amount"""
@@ -155,6 +158,7 @@ class SubscriptionResponseV2TypedDict(TypedDict):
     is behind the plan's current max prices.sequence — i.e. plan-price
     changes have not yet been reconciled into this subscription's line items.
     """
+    pricing_mode: NotRequired[SubscriptionPricingMode]
     proration_behavior: NotRequired[ProrationBehavior]
     settings: NotRequired[SettingsOverrideTypedDict]
     start_date: NotRequired[datetime]
@@ -284,6 +288,9 @@ class SubscriptionResponseV2(BaseModel):
     lookup_key: Optional[str] = None
     r"""LookupKey is the key used to lookup the subscription in our system"""
 
+    markup_percent: Optional[str] = None
+    r"""MarkupPercent is the percentage added to the plan's usage prices. Nil means no markup."""
+
     metadata: Optional[Dict[str, str]] = None
 
     overage_factor: Optional[str] = None
@@ -326,6 +333,8 @@ class SubscriptionResponseV2(BaseModel):
     is behind the plan's current max prices.sequence — i.e. plan-price
     changes have not yet been reconciled into this subscription's line items.
     """
+
+    pricing_mode: Optional[SubscriptionPricingMode] = None
 
     proration_behavior: Optional[ProrationBehavior] = None
 
@@ -399,6 +408,7 @@ class SubscriptionResponseV2(BaseModel):
                 "line_item_grouping",
                 "line_items",
                 "lookup_key",
+                "markup_percent",
                 "metadata",
                 "overage_factor",
                 "parent_subscription_id",
@@ -412,6 +422,7 @@ class SubscriptionResponseV2(BaseModel):
                 "plan",
                 "plan_id",
                 "plan_prices_out_of_sync",
+                "pricing_mode",
                 "proration_behavior",
                 "settings",
                 "start_date",

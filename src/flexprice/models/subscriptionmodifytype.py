@@ -13,4 +13,5 @@ SubscriptionModifyType = Literal[
     "tax",
     "addon",
     "line_item_change",
+    "markup",
 ]

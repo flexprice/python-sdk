@@ -15,7 +15,7 @@ from .subscriptionchangeentitypolicies import (
 )
 from flexprice.types import BaseModel, UNSET_SENTINEL
 from pydantic import model_serializer
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
@@ -27,6 +27,12 @@ class SubscriptionChangeV2RequestTypedDict(TypedDict):
     change_at: NotRequired[ScheduleType]
     entity_policies: NotRequired[SubscriptionChangeEntityPoliciesTypedDict]
     idempotency_key: NotRequired[str]
+    include_price_ids: NotRequired[List[str]]
+    r"""IncludePriceIDs selects target plan prices to attach, with the same rules as subscription create.
+    Omitted: those whose billing_period and billing_period_count both match the subscription, plus ONETIME.
+    []: none. A list: only those IDs. A deferred change checks the list again when it takes effect and
+    fails if a listed price has since ended.
+    """
     metadata: NotRequired[Dict[str, str]]
     on_conflict_policies: NotRequired[SubscriptionChangeConflictPoliciesTypedDict]
 
@@ -46,6 +52,13 @@ class SubscriptionChangeV2Request(BaseModel):
 
     idempotency_key: Optional[str] = None
 
+    include_price_ids: Optional[List[str]] = None
+    r"""IncludePriceIDs selects target plan prices to attach, with the same rules as subscription create.
+    Omitted: those whose billing_period and billing_period_count both match the subscription, plus ONETIME.
+    []: none. A list: only those IDs. A deferred change checks the list again when it takes effect and
+    fails if a listed price has since ended.
+    """
+
     metadata: Optional[Dict[str, str]] = None
 
     on_conflict_policies: Optional[SubscriptionChangeConflictPolicies] = None
@@ -59,6 +72,7 @@ class SubscriptionChangeV2Request(BaseModel):
                 "change_at",
                 "entity_policies",
                 "idempotency_key",
+                "include_price_ids",
                 "metadata",
                 "on_conflict_policies",
             ]

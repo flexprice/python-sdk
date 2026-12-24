@@ -7,6 +7,7 @@ from .checkoutsessionresponse import (
     CheckoutSessionResponseTypedDict,
 )
 from .subscriptionresponse import SubscriptionResponse, SubscriptionResponseTypedDict
+from datetime import datetime
 from flexprice.types import BaseModel, UNSET_SENTINEL
 from pydantic import model_serializer
 from typing import Optional
@@ -16,6 +17,9 @@ from typing_extensions import NotRequired, TypedDict
 class SubscriptionModifyResponseTypedDict(TypedDict):
     changed_resources: NotRequired[ChangedResourcesTypedDict]
     checkout_session: NotRequired[CheckoutSessionResponseTypedDict]
+    is_scheduled: NotRequired[bool]
+    schedule_id: NotRequired[str]
+    scheduled_at: NotRequired[datetime]
     subscription: NotRequired[SubscriptionResponseTypedDict]
 
 
@@ -24,11 +28,26 @@ class SubscriptionModifyResponse(BaseModel):
 
     checkout_session: Optional[CheckoutSessionResponse] = None
 
+    is_scheduled: Optional[bool] = None
+
+    schedule_id: Optional[str] = None
+
+    scheduled_at: Optional[datetime] = None
+
     subscription: Optional[SubscriptionResponse] = None
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["changed_resources", "checkout_session", "subscription"])
+        optional_fields = set(
+            [
+                "changed_resources",
+                "checkout_session",
+                "is_scheduled",
+                "schedule_id",
+                "scheduled_at",
+                "subscription",
+            ]
+        )
         serialized = handler(self)
         m = {}
 

@@ -76,6 +76,7 @@ class Subscriptions(BaseSDK):
             ]
         ] = None,
         lookup_key: Optional[str] = None,
+        markup_percent: Optional[str] = None,
         metadata: Optional[Mapping[str, str]] = None,
         overage_factor: Optional[str] = None,
         override_entitlements: Optional[
@@ -100,6 +101,7 @@ class Subscriptions(BaseSDK):
                 Iterable[models.SubscriptionPhaseCreateRequestTypedDict],
             ]
         ] = None,
+        pricing_mode: Optional[models.SubscriptionPricingMode] = None,
         proration_behavior: Optional[models.ProrationBehavior] = None,
         settings: Optional[
             Union[models.SettingsOverride, models.SettingsOverrideTypedDict]
@@ -160,21 +162,18 @@ class Subscriptions(BaseSDK):
         :param fx_rates: FxRates sets subscription-scope rates to the invoicing customer's billing currency, one per
             non-overlapping window. Rejected when nothing needs converting or the pair has no tenant rate.
         :param gateway_payment_method_id:
-        :param include_price_ids: IncludePriceIDs selects which plan prices to attach. Nil/omitted attaches matching-cadence
-            prices plus ONETIME; [] attaches none (LineItems extras still apply); a non-empty list
-            attaches only those IDs. Each listed ID must belong to the plan, match the subscription
-            currency, and have a cadence that equals or strictly divides the subscription cadence.
-            Pointer-slice distinguishes nil from [].
-            NOTE: no `dive,required` on this tag — swaggo misinterprets `required`
-            inside `dive` as marking the whole field required, which then shows up
-            in the OpenAPI schema and breaks callers that omit the field. Per-element
-            non-emptiness is enforced explicitly in Validate() below.
+        :param include_price_ids: IncludePriceIDs selects plan prices to attach. Omitted: those whose billing_period and billing_period_count
+            both match the subscription, plus ONETIME. []: none; line_items still apply. A list: only those IDs, each
+            from the plan, in the subscription currency, on a cadence that equals, divides or is a whole multiple of
+            the subscription's. No `dive,required` tag: swaggo would mark the whole field required.
         :param inheritance:
         :param line_item_commitments: Deprecated: use POST /commitments instead.
         :param line_item_coupons: Deprecated: use SubscriptionCoupons instead.
         :param line_item_grouping:
         :param line_items: LineItems are extra (non-plan) line items added at creation.
         :param lookup_key:
+        :param markup_percent: MarkupPercent raises every usage price from the plan by this percentage for this subscription.
+            Greater than 0 and at most 1000, with at most 2 decimal places. Cannot be used with phases.
         :param metadata:
         :param overage_factor: Deprecated: use POST /commitments instead.
         :param override_entitlements:
@@ -184,6 +183,7 @@ class Subscriptions(BaseSDK):
         :param payment_terms_days: PaymentTermsDays is the days after the issue date an invoice falls due; only with DAYS.
         :param payment_terms_type: DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.
         :param phases:
+        :param pricing_mode:
         :param proration_behavior:
         :param settings:
         :param start_date:
@@ -256,6 +256,7 @@ class Subscriptions(BaseSDK):
                 line_items, Optional[List[models.CreateSubscriptionLineItemRequest]]
             ),
             lookup_key=lookup_key,
+            markup_percent=markup_percent,
             metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
             overage_factor=overage_factor,
             override_entitlements=utils.get_pydantic_model(
@@ -272,6 +273,7 @@ class Subscriptions(BaseSDK):
                 phases, Optional[List[models.SubscriptionPhaseCreateRequest]]
             ),
             plan_id=plan_id,
+            pricing_mode=pricing_mode,
             proration_behavior=proration_behavior,
             settings=utils.get_pydantic_model(
                 settings, Optional[models.SettingsOverride]
@@ -428,6 +430,7 @@ class Subscriptions(BaseSDK):
             ]
         ] = None,
         lookup_key: Optional[str] = None,
+        markup_percent: Optional[str] = None,
         metadata: Optional[Mapping[str, str]] = None,
         overage_factor: Optional[str] = None,
         override_entitlements: Optional[
@@ -452,6 +455,7 @@ class Subscriptions(BaseSDK):
                 Iterable[models.SubscriptionPhaseCreateRequestTypedDict],
             ]
         ] = None,
+        pricing_mode: Optional[models.SubscriptionPricingMode] = None,
         proration_behavior: Optional[models.ProrationBehavior] = None,
         settings: Optional[
             Union[models.SettingsOverride, models.SettingsOverrideTypedDict]
@@ -512,21 +516,18 @@ class Subscriptions(BaseSDK):
         :param fx_rates: FxRates sets subscription-scope rates to the invoicing customer's billing currency, one per
             non-overlapping window. Rejected when nothing needs converting or the pair has no tenant rate.
         :param gateway_payment_method_id:
-        :param include_price_ids: IncludePriceIDs selects which plan prices to attach. Nil/omitted attaches matching-cadence
-            prices plus ONETIME; [] attaches none (LineItems extras still apply); a non-empty list
-            attaches only those IDs. Each listed ID must belong to the plan, match the subscription
-            currency, and have a cadence that equals or strictly divides the subscription cadence.
-            Pointer-slice distinguishes nil from [].
-            NOTE: no `dive,required` on this tag — swaggo misinterprets `required`
-            inside `dive` as marking the whole field required, which then shows up
-            in the OpenAPI schema and breaks callers that omit the field. Per-element
-            non-emptiness is enforced explicitly in Validate() below.
+        :param include_price_ids: IncludePriceIDs selects plan prices to attach. Omitted: those whose billing_period and billing_period_count
+            both match the subscription, plus ONETIME. []: none; line_items still apply. A list: only those IDs, each
+            from the plan, in the subscription currency, on a cadence that equals, divides or is a whole multiple of
+            the subscription's. No `dive,required` tag: swaggo would mark the whole field required.
         :param inheritance:
         :param line_item_commitments: Deprecated: use POST /commitments instead.
         :param line_item_coupons: Deprecated: use SubscriptionCoupons instead.
         :param line_item_grouping:
         :param line_items: LineItems are extra (non-plan) line items added at creation.
         :param lookup_key:
+        :param markup_percent: MarkupPercent raises every usage price from the plan by this percentage for this subscription.
+            Greater than 0 and at most 1000, with at most 2 decimal places. Cannot be used with phases.
         :param metadata:
         :param overage_factor: Deprecated: use POST /commitments instead.
         :param override_entitlements:
@@ -536,6 +537,7 @@ class Subscriptions(BaseSDK):
         :param payment_terms_days: PaymentTermsDays is the days after the issue date an invoice falls due; only with DAYS.
         :param payment_terms_type: DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.
         :param phases:
+        :param pricing_mode:
         :param proration_behavior:
         :param settings:
         :param start_date:
@@ -608,6 +610,7 @@ class Subscriptions(BaseSDK):
                 line_items, Optional[List[models.CreateSubscriptionLineItemRequest]]
             ),
             lookup_key=lookup_key,
+            markup_percent=markup_percent,
             metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
             overage_factor=overage_factor,
             override_entitlements=utils.get_pydantic_model(
@@ -624,6 +627,7 @@ class Subscriptions(BaseSDK):
                 phases, Optional[List[models.SubscriptionPhaseCreateRequest]]
             ),
             plan_id=plan_id,
+            pricing_mode=pricing_mode,
             proration_behavior=proration_behavior,
             settings=utils.get_pydantic_model(
                 settings, Optional[models.SettingsOverride]
@@ -5139,6 +5143,9 @@ class Subscriptions(BaseSDK):
             "Unexpected response received", http_res
         )
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     def execute_subscription_change(
         self,
         *,
@@ -5158,6 +5165,7 @@ class Subscriptions(BaseSDK):
     ) -> models.SubscriptionChangeExecuteResponse:
         r"""Execute subscription plan change
 
+        Deprecated: use POST /subscriptions/{id}/change/v2/execute, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
         Use when applying a plan change (e.g. upgrade or downgrade). Executes proration and generates invoice or credit as needed.
 
         :param id: Subscription ID
@@ -5271,6 +5279,9 @@ class Subscriptions(BaseSDK):
             "Unexpected response received", http_res
         )
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     async def execute_subscription_change_async(
         self,
         *,
@@ -5290,6 +5301,7 @@ class Subscriptions(BaseSDK):
     ) -> models.SubscriptionChangeExecuteResponse:
         r"""Execute subscription plan change
 
+        Deprecated: use POST /subscriptions/{id}/change/v2/execute, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
         Use when applying a plan change (e.g. upgrade or downgrade). Executes proration and generates invoice or credit as needed.
 
         :param id: Subscription ID
@@ -5403,6 +5415,9 @@ class Subscriptions(BaseSDK):
             "Unexpected response received", http_res
         )
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     def preview_subscription_change(
         self,
         *,
@@ -5422,6 +5437,7 @@ class Subscriptions(BaseSDK):
     ) -> models.SubscriptionChangePreviewResponse:
         r"""Preview subscription plan change
 
+        Deprecated: use POST /subscriptions/{id}/change/v2/preview, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
         Use when showing a customer the cost of a plan change before they confirm (e.g. upgrade/downgrade preview with proration).
 
         :param id: Subscription ID
@@ -5538,6 +5554,9 @@ class Subscriptions(BaseSDK):
             "Unexpected response received", http_res
         )
 
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
     async def preview_subscription_change_async(
         self,
         *,
@@ -5557,6 +5576,7 @@ class Subscriptions(BaseSDK):
     ) -> models.SubscriptionChangePreviewResponse:
         r"""Preview subscription plan change
 
+        Deprecated: use POST /subscriptions/{id}/change/v2/preview, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
         Use when showing a customer the cost of a plan change before they confirm (e.g. upgrade/downgrade preview with proration).
 
         :param id: Subscription ID
@@ -5691,6 +5711,7 @@ class Subscriptions(BaseSDK):
             ]
         ] = None,
         idempotency_key: Optional[str] = None,
+        include_price_ids: Optional[Iterable[str]] = None,
         metadata: Optional[Mapping[str, str]] = None,
         on_conflict_policies: Optional[
             Union[
@@ -5703,7 +5724,7 @@ class Subscriptions(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.SubscriptionChangeV2Response:
-        r"""Execute a plan change (v2, swap in place)
+        r"""Execute a plan change
 
         Change a subscription's plan in place. Subscription id, billing anchor and period bounds are preserved; line items are sliced and settled in one transaction.
 
@@ -5723,6 +5744,10 @@ class Subscriptions(BaseSDK):
         :param change_at:
         :param entity_policies:
         :param idempotency_key:
+        :param include_price_ids: IncludePriceIDs selects target plan prices to attach, with the same rules as subscription create.
+            Omitted: those whose billing_period and billing_period_count both match the subscription, plus ONETIME.
+            []: none. A list: only those IDs. A deferred change checks the list again when it takes effect and
+            fails if a listed price has since ended.
         :param metadata:
         :param on_conflict_policies:
         :param retries: Override the default retry configuration for this method
@@ -5752,6 +5777,9 @@ class Subscriptions(BaseSDK):
                     entity_policies, Optional[models.SubscriptionChangeEntityPolicies]
                 ),
                 idempotency_key=idempotency_key,
+                include_price_ids=utils.unmarshal(
+                    include_price_ids, Optional[List[str]]
+                ),
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
                 on_conflict_policies=utils.get_pydantic_model(
                     on_conflict_policies,
@@ -5856,6 +5884,7 @@ class Subscriptions(BaseSDK):
             ]
         ] = None,
         idempotency_key: Optional[str] = None,
+        include_price_ids: Optional[Iterable[str]] = None,
         metadata: Optional[Mapping[str, str]] = None,
         on_conflict_policies: Optional[
             Union[
@@ -5868,7 +5897,7 @@ class Subscriptions(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.SubscriptionChangeV2Response:
-        r"""Execute a plan change (v2, swap in place)
+        r"""Execute a plan change
 
         Change a subscription's plan in place. Subscription id, billing anchor and period bounds are preserved; line items are sliced and settled in one transaction.
 
@@ -5888,6 +5917,10 @@ class Subscriptions(BaseSDK):
         :param change_at:
         :param entity_policies:
         :param idempotency_key:
+        :param include_price_ids: IncludePriceIDs selects target plan prices to attach, with the same rules as subscription create.
+            Omitted: those whose billing_period and billing_period_count both match the subscription, plus ONETIME.
+            []: none. A list: only those IDs. A deferred change checks the list again when it takes effect and
+            fails if a listed price has since ended.
         :param metadata:
         :param on_conflict_policies:
         :param retries: Override the default retry configuration for this method
@@ -5917,6 +5950,9 @@ class Subscriptions(BaseSDK):
                     entity_policies, Optional[models.SubscriptionChangeEntityPolicies]
                 ),
                 idempotency_key=idempotency_key,
+                include_price_ids=utils.unmarshal(
+                    include_price_ids, Optional[List[str]]
+                ),
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
                 on_conflict_policies=utils.get_pydantic_model(
                     on_conflict_policies,
@@ -6021,6 +6057,7 @@ class Subscriptions(BaseSDK):
             ]
         ] = None,
         idempotency_key: Optional[str] = None,
+        include_price_ids: Optional[Iterable[str]] = None,
         metadata: Optional[Mapping[str, str]] = None,
         on_conflict_policies: Optional[
             Union[
@@ -6033,7 +6070,7 @@ class Subscriptions(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.SubscriptionChangeV2Response:
-        r"""Preview a plan change (v2, swap in place)
+        r"""Preview a plan change
 
         Preview a subscription plan change without writing. Swap-in-place: subscription id, billing anchor and period bounds are preserved.
 
@@ -6045,6 +6082,10 @@ class Subscriptions(BaseSDK):
         :param change_at:
         :param entity_policies:
         :param idempotency_key:
+        :param include_price_ids: IncludePriceIDs selects target plan prices to attach, with the same rules as subscription create.
+            Omitted: those whose billing_period and billing_period_count both match the subscription, plus ONETIME.
+            []: none. A list: only those IDs. A deferred change checks the list again when it takes effect and
+            fails if a listed price has since ended.
         :param metadata:
         :param on_conflict_policies:
         :param retries: Override the default retry configuration for this method
@@ -6074,6 +6115,9 @@ class Subscriptions(BaseSDK):
                     entity_policies, Optional[models.SubscriptionChangeEntityPolicies]
                 ),
                 idempotency_key=idempotency_key,
+                include_price_ids=utils.unmarshal(
+                    include_price_ids, Optional[List[str]]
+                ),
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
                 on_conflict_policies=utils.get_pydantic_model(
                     on_conflict_policies,
@@ -6178,6 +6222,7 @@ class Subscriptions(BaseSDK):
             ]
         ] = None,
         idempotency_key: Optional[str] = None,
+        include_price_ids: Optional[Iterable[str]] = None,
         metadata: Optional[Mapping[str, str]] = None,
         on_conflict_policies: Optional[
             Union[
@@ -6190,7 +6235,7 @@ class Subscriptions(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.SubscriptionChangeV2Response:
-        r"""Preview a plan change (v2, swap in place)
+        r"""Preview a plan change
 
         Preview a subscription plan change without writing. Swap-in-place: subscription id, billing anchor and period bounds are preserved.
 
@@ -6202,6 +6247,10 @@ class Subscriptions(BaseSDK):
         :param change_at:
         :param entity_policies:
         :param idempotency_key:
+        :param include_price_ids: IncludePriceIDs selects target plan prices to attach, with the same rules as subscription create.
+            Omitted: those whose billing_period and billing_period_count both match the subscription, plus ONETIME.
+            []: none. A list: only those IDs. A deferred change checks the list again when it takes effect and
+            fails if a listed price has since ended.
         :param metadata:
         :param on_conflict_policies:
         :param retries: Override the default retry configuration for this method
@@ -6231,6 +6280,9 @@ class Subscriptions(BaseSDK):
                     entity_policies, Optional[models.SubscriptionChangeEntityPolicies]
                 ),
                 idempotency_key=idempotency_key,
+                include_price_ids=utils.unmarshal(
+                    include_price_ids, Optional[List[str]]
+                ),
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
                 on_conflict_policies=utils.get_pydantic_model(
                     on_conflict_policies,
@@ -7135,6 +7187,9 @@ class Subscriptions(BaseSDK):
                 models.SubModifyLineItemChangeRequestTypedDict,
             ]
         ] = None,
+        markup_params: Optional[
+            Union[models.SubModifyMarkupParams, models.SubModifyMarkupParamsTypedDict]
+        ] = None,
         quantity_change_params: Optional[
             Union[
                 models.SubModifyQuantityChangeRequest,
@@ -7169,6 +7224,7 @@ class Subscriptions(BaseSDK):
         :param grouped_invoicing_params:
         :param inheritance_params:
         :param line_item_change_params:
+        :param markup_params:
         :param quantity_change_params:
         :param tax_params:
         :param trial_end_params:
@@ -7212,6 +7268,9 @@ class Subscriptions(BaseSDK):
                 line_item_change_params=utils.get_pydantic_model(
                     line_item_change_params,
                     Optional[models.SubModifyLineItemChangeRequest],
+                ),
+                markup_params=utils.get_pydantic_model(
+                    markup_params, Optional[models.SubModifyMarkupParams]
                 ),
                 quantity_change_params=utils.get_pydantic_model(
                     quantity_change_params,
@@ -7343,6 +7402,9 @@ class Subscriptions(BaseSDK):
                 models.SubModifyLineItemChangeRequestTypedDict,
             ]
         ] = None,
+        markup_params: Optional[
+            Union[models.SubModifyMarkupParams, models.SubModifyMarkupParamsTypedDict]
+        ] = None,
         quantity_change_params: Optional[
             Union[
                 models.SubModifyQuantityChangeRequest,
@@ -7377,6 +7439,7 @@ class Subscriptions(BaseSDK):
         :param grouped_invoicing_params:
         :param inheritance_params:
         :param line_item_change_params:
+        :param markup_params:
         :param quantity_change_params:
         :param tax_params:
         :param trial_end_params:
@@ -7420,6 +7483,9 @@ class Subscriptions(BaseSDK):
                 line_item_change_params=utils.get_pydantic_model(
                     line_item_change_params,
                     Optional[models.SubModifyLineItemChangeRequest],
+                ),
+                markup_params=utils.get_pydantic_model(
+                    markup_params, Optional[models.SubModifyMarkupParams]
                 ),
                 quantity_change_params=utils.get_pydantic_model(
                     quantity_change_params,
@@ -7551,6 +7617,9 @@ class Subscriptions(BaseSDK):
                 models.SubModifyLineItemChangeRequestTypedDict,
             ]
         ] = None,
+        markup_params: Optional[
+            Union[models.SubModifyMarkupParams, models.SubModifyMarkupParamsTypedDict]
+        ] = None,
         quantity_change_params: Optional[
             Union[
                 models.SubModifyQuantityChangeRequest,
@@ -7585,6 +7654,7 @@ class Subscriptions(BaseSDK):
         :param grouped_invoicing_params:
         :param inheritance_params:
         :param line_item_change_params:
+        :param markup_params:
         :param quantity_change_params:
         :param tax_params:
         :param trial_end_params:
@@ -7628,6 +7698,9 @@ class Subscriptions(BaseSDK):
                 line_item_change_params=utils.get_pydantic_model(
                     line_item_change_params,
                     Optional[models.SubModifyLineItemChangeRequest],
+                ),
+                markup_params=utils.get_pydantic_model(
+                    markup_params, Optional[models.SubModifyMarkupParams]
                 ),
                 quantity_change_params=utils.get_pydantic_model(
                     quantity_change_params,
@@ -7759,6 +7832,9 @@ class Subscriptions(BaseSDK):
                 models.SubModifyLineItemChangeRequestTypedDict,
             ]
         ] = None,
+        markup_params: Optional[
+            Union[models.SubModifyMarkupParams, models.SubModifyMarkupParamsTypedDict]
+        ] = None,
         quantity_change_params: Optional[
             Union[
                 models.SubModifyQuantityChangeRequest,
@@ -7793,6 +7869,7 @@ class Subscriptions(BaseSDK):
         :param grouped_invoicing_params:
         :param inheritance_params:
         :param line_item_change_params:
+        :param markup_params:
         :param quantity_change_params:
         :param tax_params:
         :param trial_end_params:
@@ -7836,6 +7913,9 @@ class Subscriptions(BaseSDK):
                 line_item_change_params=utils.get_pydantic_model(
                     line_item_change_params,
                     Optional[models.SubModifyLineItemChangeRequest],
+                ),
+                markup_params=utils.get_pydantic_model(
+                    markup_params, Optional[models.SubModifyMarkupParams]
                 ),
                 quantity_change_params=utils.get_pydantic_model(
                     quantity_change_params,

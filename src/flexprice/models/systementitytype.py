@@ -10,6 +10,7 @@ SystemEntityType = Union[
         "feature",
         "customer",
         "plan",
+        "addon",
         "subscription",
         "invoice",
         "payment",
@@ -26,6 +27,7 @@ SystemEntityType = Union[
         "commitment",
         "billing_term",
         "billing_instalment",
+        "workflow_run",
     ],
     UnrecognizedStr,
 ]

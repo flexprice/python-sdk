@@ -1,0 +1,15 @@
+# WebhookDtoWorkflowRunSummary
+
+
+## Fields
+
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `completed_at`                                                       | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `error`                                                              | [Optional[models.WorkflowRunError]](../models/workflowrunerror.md)   | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `id`                                                                 | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `idempotency_key`                                                    | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `started_at`                                                         | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `status`                                                             | [Optional[models.WorkflowRunStatus]](../models/workflowrunstatus.md) | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `workflow_definition_id`                                             | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `workflow_definition_version_id`                                     | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |

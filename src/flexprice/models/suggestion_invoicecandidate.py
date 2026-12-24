@@ -9,6 +9,7 @@ from typing_extensions import NotRequired, TypedDict
 
 class SuggestionInvoiceCandidateTypedDict(TypedDict):
     amount: NotRequired[str]
+    amount_remaining: NotRequired[str]
     invoice_id: NotRequired[str]
     invoice_number: NotRequired[str]
 
@@ -16,13 +17,17 @@ class SuggestionInvoiceCandidateTypedDict(TypedDict):
 class SuggestionInvoiceCandidate(BaseModel):
     amount: Optional[str] = None
 
+    amount_remaining: Optional[str] = None
+
     invoice_id: Optional[str] = None
 
     invoice_number: Optional[str] = None
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["amount", "invoice_id", "invoice_number"])
+        optional_fields = set(
+            ["amount", "amount_remaining", "invoice_id", "invoice_number"]
+        )
         serialized = handler(self)
         m = {}
 

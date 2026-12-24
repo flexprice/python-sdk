@@ -20,6 +20,7 @@ from .submodifylineitemchangerequest import (
     SubModifyLineItemChangeRequest,
     SubModifyLineItemChangeRequestTypedDict,
 )
+from .submodifymarkupparams import SubModifyMarkupParams, SubModifyMarkupParamsTypedDict
 from .submodifyquantitychangerequest import (
     SubModifyQuantityChangeRequest,
     SubModifyQuantityChangeRequestTypedDict,
@@ -45,6 +46,7 @@ class ExecuteSubscriptionModifyRequestTypedDict(TypedDict):
     grouped_invoicing_params: NotRequired[SubModifyGroupedInvoicingParamsTypedDict]
     inheritance_params: NotRequired[SubModifyInheritanceRequestTypedDict]
     line_item_change_params: NotRequired[SubModifyLineItemChangeRequestTypedDict]
+    markup_params: NotRequired[SubModifyMarkupParamsTypedDict]
     quantity_change_params: NotRequired[SubModifyQuantityChangeRequestTypedDict]
     tax_params: NotRequired[SubModifyTaxParamsTypedDict]
     trial_end_params: NotRequired[SubModifyTrialEndRequestTypedDict]
@@ -67,6 +69,8 @@ class ExecuteSubscriptionModifyRequest(BaseModel):
 
     line_item_change_params: Optional[SubModifyLineItemChangeRequest] = None
 
+    markup_params: Optional[SubModifyMarkupParams] = None
+
     quantity_change_params: Optional[SubModifyQuantityChangeRequest] = None
 
     tax_params: Optional[SubModifyTaxParams] = None
@@ -84,6 +88,7 @@ class ExecuteSubscriptionModifyRequest(BaseModel):
                 "grouped_invoicing_params",
                 "inheritance_params",
                 "line_item_change_params",
+                "markup_params",
                 "quantity_change_params",
                 "tax_params",
                 "trial_end_params",

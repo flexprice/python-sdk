@@ -18,3 +18,4 @@ value: SubscriptionModifyType = "inheritance"
 - `"tax"`
 - `"addon"`
 - `"line_item_change"`
+- `"markup"`

@@ -84,6 +84,12 @@ class InvoiceResponseTypedDict(TypedDict):
     finalized_at: NotRequired[datetime]
     r"""finalized_at is the timestamp when this invoice was finalized and made ready for payment"""
     fx_conversion: NotRequired[FxConversionTypedDict]
+    grouped_line_items: NotRequired[List[InvoiceLineItemResponseTypedDict]]
+    r"""grouped_line_items is what to show a customer: line_items with one row per usage meter or fixed charge,
+    however many prices or charge periods it was billed over. A combined row lists its sources in line_item_ids,
+    has no price_id when they were not all billed at one rate, and reuses the id of its latest source. Omitted
+    when nothing combines; show line_items then. Edits and credit notes always work on line_items.
+    """
     hosted_invoice_url: NotRequired[str]
     r"""hosted_invoice_url is the page where the customer can view, download and pay this invoice"""
     id: NotRequired[str]
@@ -221,6 +227,13 @@ class InvoiceResponse(BaseModel):
     r"""finalized_at is the timestamp when this invoice was finalized and made ready for payment"""
 
     fx_conversion: Optional[FxConversion] = None
+
+    grouped_line_items: Optional[List[InvoiceLineItemResponse]] = None
+    r"""grouped_line_items is what to show a customer: line_items with one row per usage meter or fixed charge,
+    however many prices or charge periods it was billed over. A combined row lists its sources in line_item_ids,
+    has no price_id when they were not all billed at one rate, and reuses the id of its latest source. Omitted
+    when nothing combines; show line_items then. Edits and credit notes always work on line_items.
+    """
 
     hosted_invoice_url: Optional[str] = None
     r"""hosted_invoice_url is the page where the customer can view, download and pay this invoice"""
@@ -360,6 +373,7 @@ class InvoiceResponse(BaseModel):
                 "environment_id",
                 "finalized_at",
                 "fx_conversion",
+                "grouped_line_items",
                 "hosted_invoice_url",
                 "id",
                 "idempotency_key",

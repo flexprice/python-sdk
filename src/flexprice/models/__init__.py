@@ -149,6 +149,31 @@ if TYPE_CHECKING:
         AnalyticsQueryResultTypedDict,
     )
     from .applicationstatus import ApplicationStatus
+    from .arrwaterfallclassifyby import ARRWaterfallClassifyBy
+    from .arrwaterfallcustomercounts import (
+        ArrWaterfallCustomerCounts,
+        ArrWaterfallCustomerCountsTypedDict,
+    )
+    from .arrwaterfallcustomerview import ARRWaterfallCustomerView
+    from .arrwaterfalldiscounts import ARRWaterfallDiscounts
+    from .arrwaterfallgranularity import ARRWaterfallGranularity
+    from .arrwaterfallitem import ArrWaterfallItem, ArrWaterfallItemTypedDict
+    from .arrwaterfallmetric import ARRWaterfallMetric
+    from .arrwaterfallmovement import ARRWaterfallMovement
+    from .arrwaterfallmovements import (
+        ArrWaterfallMovements,
+        ArrWaterfallMovementsTypedDict,
+    )
+    from .arrwaterfallperiodtotal import (
+        ArrWaterfallPeriodTotal,
+        ArrWaterfallPeriodTotalTypedDict,
+    )
+    from .arrwaterfallrequest import ArrWaterfallRequest, ArrWaterfallRequestTypedDict
+    from .arrwaterfallresponse import (
+        ArrWaterfallResponse,
+        ArrWaterfallResponseTypedDict,
+    )
+    from .arrwaterfallstatus import ARRWaterfallStatus
     from .attemptinvoicepaymentop import (
         AttemptInvoicePaymentRequest,
         AttemptInvoicePaymentRequestTypedDict,
@@ -692,6 +717,16 @@ if TYPE_CHECKING:
     from .createuserresponse import CreateUserResponse, CreateUserResponseTypedDict
     from .createviewrequest import CreateViewRequest, CreateViewRequestTypedDict
     from .createwalletrequest import CreateWalletRequest, CreateWalletRequestTypedDict
+    from .createworkflowdefinitionrequest import (
+        CreateWorkflowDefinitionRequest,
+        CreateWorkflowDefinitionRequestDefinition,
+        CreateWorkflowDefinitionRequestDefinitionTypedDict,
+        CreateWorkflowDefinitionRequestTypedDict,
+    )
+    from .createworkflowrunrequest import (
+        CreateWorkflowRunRequest,
+        CreateWorkflowRunRequestTypedDict,
+    )
     from .creditbreakdown import CreditBreakdown, CreditBreakdownTypedDict
     from .creditgrantapplicationreason import CreditGrantApplicationReason
     from .creditgrantapplicationresponse import (
@@ -842,6 +877,10 @@ if TYPE_CHECKING:
         DeleteTaxAssociationRequestTypedDict,
     )
     from .deletetaxrateop import DeleteTaxRateRequest, DeleteTaxRateRequestTypedDict
+    from .deleteworkflowdefinitionop import (
+        DeleteWorkflowDefinitionRequest,
+        DeleteWorkflowDefinitionRequestTypedDict,
+    )
     from .delinkintegrationmappingrequest import (
         DelinkIntegrationMappingRequest,
         DelinkIntegrationMappingRequestTypedDict,
@@ -1071,6 +1110,12 @@ if TYPE_CHECKING:
         GetCommitmentBillingTermsRequestTypedDict,
     )
     from .getcommitmentop import GetCommitmentRequest, GetCommitmentRequestTypedDict
+    from .getcontractdocumentop import (
+        GetContractDocumentRequest,
+        GetContractDocumentRequestTypedDict,
+        GetContractDocumentResponse,
+        GetContractDocumentResponseTypedDict,
+    )
     from .getcontractop import GetContractRequest, GetContractRequestTypedDict
     from .getcontractreviewop import (
         GetContractReviewRequest,
@@ -1312,6 +1357,23 @@ if TYPE_CHECKING:
         GetWalletTransactionsTransactionStatus,
         Type,
     )
+    from .getworkflowactionop import (
+        GetWorkflowActionRequest,
+        GetWorkflowActionRequestTypedDict,
+    )
+    from .getworkflowdefinitionbylookupkeyop import (
+        GetWorkflowDefinitionByLookupKeyRequest,
+        GetWorkflowDefinitionByLookupKeyRequestTypedDict,
+    )
+    from .getworkflowdefinitionop import (
+        GetWorkflowDefinitionRequest,
+        GetWorkflowDefinitionRequestTypedDict,
+    )
+    from .getworkflowdefinitionversionop import (
+        GetWorkflowDefinitionVersionRequest,
+        GetWorkflowDefinitionVersionRequestTypedDict,
+    )
+    from .getworkflowrunop import GetWorkflowRunRequest, GetWorkflowRunRequestTypedDict
     from .globalcustomfield import GlobalCustomField, GlobalCustomFieldTypedDict
     from .grain import Grain
     from .grantallowancestate import GrantAllowanceState, GrantAllowanceStateTypedDict
@@ -1722,6 +1784,25 @@ if TYPE_CHECKING:
         ListWalletTransactionsResponse,
         ListWalletTransactionsResponseTypedDict,
     )
+    from .listworkflowactionsop import (
+        Category,
+        ListWorkflowActionsOrder,
+        ListWorkflowActionsRequest,
+        ListWorkflowActionsRequestTypedDict,
+        ListWorkflowActionsStatus,
+    )
+    from .listworkflowactionsresponse import (
+        ListWorkflowActionsResponse,
+        ListWorkflowActionsResponseTypedDict,
+    )
+    from .listworkflowdefinitionsresponse import (
+        ListWorkflowDefinitionsResponse,
+        ListWorkflowDefinitionsResponseTypedDict,
+    )
+    from .listworkflowrunsresponse import (
+        ListWorkflowRunsResponse,
+        ListWorkflowRunsResponseTypedDict,
+    )
     from .listworkflowsresponse import (
         ListWorkflowsResponse,
         ListWorkflowsResponseTypedDict,
@@ -1730,6 +1811,7 @@ if TYPE_CHECKING:
         ManualBalanceDebitRequest,
         ManualBalanceDebitRequestTypedDict,
     )
+    from .marketplacefailurereason import MarketplaceFailureReason
     from .matchclassification import MatchClassification
     from .matchedmeter import MatchedMeter, MatchedMeterTypedDict
     from .matchedprice import MatchedPrice, MatchedPriceTypedDict
@@ -1879,6 +1961,7 @@ if TYPE_CHECKING:
     )
     from .pricefilter import PriceFilter, PriceFilterOrder, PriceFilterTypedDict
     from .pricelookupresult import PriceLookupResult, PriceLookupResultTypedDict
+    from .priceoverridesource import PriceOverrideSource
     from .pricetype import PriceType
     from .priceunitconfig import PriceUnitConfig, PriceUnitConfigTypedDict
     from .priceunitfilter import (
@@ -2194,6 +2277,11 @@ if TYPE_CHECKING:
         SubModifyLineItemChangeRequest,
         SubModifyLineItemChangeRequestTypedDict,
     )
+    from .submodifymarkupaction import SubModifyMarkupAction
+    from .submodifymarkupparams import (
+        SubModifyMarkupParams,
+        SubModifyMarkupParamsTypedDict,
+    )
     from .submodifyquantitychangerequest import (
         SubModifyQuantityChangeRequest,
         SubModifyQuantityChangeRequestTypedDict,
@@ -2307,6 +2395,7 @@ if TYPE_CHECKING:
         SubscriptionPriceCreateRequest,
         SubscriptionPriceCreateRequestTypedDict,
     )
+    from .subscriptionpricingmode import SubscriptionPricingMode
     from .subscriptionresponsev2 import (
         SubscriptionResponseV2,
         SubscriptionResponseV2PaymentTerms,
@@ -2680,6 +2769,16 @@ if TYPE_CHECKING:
         UpdateWalletRequestRequestTypedDict,
     )
     from .updatewalletrequest import UpdateWalletRequest, UpdateWalletRequestTypedDict
+    from .updateworkflowdefinitionop import (
+        UpdateWorkflowDefinitionRequestRequest,
+        UpdateWorkflowDefinitionRequestRequestTypedDict,
+    )
+    from .updateworkflowdefinitionrequest import (
+        UpdateWorkflowDefinitionRequest,
+        UpdateWorkflowDefinitionRequestDefinition,
+        UpdateWorkflowDefinitionRequestDefinitionTypedDict,
+        UpdateWorkflowDefinitionRequestTypedDict,
+    )
     from .upidetails import UPIDetails, UPIDetailsTypedDict
     from .uploadbillingentitybrandingassetop import (
         UploadBillingEntityBrandingAssetAsset,
@@ -2844,6 +2943,18 @@ if TYPE_CHECKING:
         WebhookDtoMandateWebhookPayload,
         WebhookDtoMandateWebhookPayloadTypedDict,
     )
+    from .webhookdto_marketplaceerror import (
+        WebhookDtoMarketplaceError,
+        WebhookDtoMarketplaceErrorTypedDict,
+    )
+    from .webhookdto_marketplaceusagerecord import (
+        WebhookDtoMarketplaceUsageRecord,
+        WebhookDtoMarketplaceUsageRecordTypedDict,
+    )
+    from .webhookdto_marketplacewebhookpayload import (
+        WebhookDtoMarketplaceWebhookPayload,
+        WebhookDtoMarketplaceWebhookPayloadTypedDict,
+    )
     from .webhookdto_meter import WebhookDtoMeter, WebhookDtoMeterTypedDict
     from .webhookdto_payment import WebhookDtoPayment, WebhookDtoPaymentTypedDict
     from .webhookdto_paymentattempt import (
@@ -2927,8 +3038,51 @@ if TYPE_CHECKING:
         WebhookDtoWalletWebhookPayload,
         WebhookDtoWalletWebhookPayloadTypedDict,
     )
+    from .webhookdto_workflowrunsummary import (
+        WebhookDtoWorkflowRunSummary,
+        WebhookDtoWorkflowRunSummaryTypedDict,
+    )
+    from .webhookdto_workflowrunwebhookpayload import (
+        WebhookDtoWorkflowRunWebhookPayload,
+        WebhookDtoWorkflowRunWebhookPayloadTypedDict,
+    )
     from .webhookeventname import WebhookEventName
     from .windowsize import WindowSize
+    from .workflowactioncategory import WorkflowActionCategory
+    from .workflowactionfilter import (
+        WorkflowActionFilter,
+        WorkflowActionFilterOrder,
+        WorkflowActionFilterTypedDict,
+    )
+    from .workflowactionresponse import (
+        WorkflowActionResponse,
+        WorkflowActionResponseTypedDict,
+    )
+    from .workflowactionschemaresponse import (
+        InputSchema,
+        InputSchemaTypedDict,
+        OutputSchema,
+        OutputSchemaTypedDict,
+        WorkflowActionSchemaResponse,
+        WorkflowActionSchemaResponseTypedDict,
+    )
+    from .workflowdefinitionfilter import (
+        WorkflowDefinitionFilter,
+        WorkflowDefinitionFilterOrder,
+        WorkflowDefinitionFilterTypedDict,
+    )
+    from .workflowdefinitionresponse import (
+        WorkflowDefinitionResponse,
+        WorkflowDefinitionResponseDefinition,
+        WorkflowDefinitionResponseDefinitionTypedDict,
+        WorkflowDefinitionResponseTypedDict,
+    )
+    from .workflowdefinitionversionresponse import (
+        WorkflowDefinitionVersionResponse,
+        WorkflowDefinitionVersionResponseDefinition,
+        WorkflowDefinitionVersionResponseDefinitionTypedDict,
+        WorkflowDefinitionVersionResponseTypedDict,
+    )
     from .workflowexecutiondto import (
         WorkflowExecutionDTO,
         WorkflowExecutionDTOTypedDict,
@@ -2938,6 +3092,21 @@ if TYPE_CHECKING:
         WorkflowExecutionFilterOrder,
         WorkflowExecutionFilterTypedDict,
     )
+    from .workflowrundefinitionresponse import (
+        WorkflowRunDefinitionResponse,
+        WorkflowRunDefinitionResponseTypedDict,
+    )
+    from .workflowrunerror import WorkflowRunError, WorkflowRunErrorTypedDict
+    from .workflowrunfilter import (
+        WorkflowRunFilter,
+        WorkflowRunFilterOrder,
+        WorkflowRunFilterTypedDict,
+    )
+    from .workflowrunresponse import WorkflowRunResponse, WorkflowRunResponseTypedDict
+    from .workflowrunstatus import WorkflowRunStatus
+    from .workflowstepresult import WorkflowStepResult, WorkflowStepResultTypedDict
+    from .workflowstepstatus import WorkflowStepStatus
+    from .workflowtriggertype import WorkflowTriggerType
     from .zohopaymentgateway import ZohoPaymentGateway
     from .zohopaymentgatewaysettings import (
         ZohoPaymentGatewaySettings,
@@ -2955,6 +3124,13 @@ SubscriptionResponse.model_rebuild()
 
 
 __all__ = [
+    "ARRWaterfallClassifyBy",
+    "ARRWaterfallCustomerView",
+    "ARRWaterfallDiscounts",
+    "ARRWaterfallGranularity",
+    "ARRWaterfallMetric",
+    "ARRWaterfallMovement",
+    "ARRWaterfallStatus",
     "AWSMarketplaceAgreement",
     "AWSMarketplaceAgreementTypedDict",
     "AWSMarketplaceSyncConfig",
@@ -3065,6 +3241,18 @@ __all__ = [
     "AnalyticsViewDefinitionCompare",
     "AnalyticsViewDefinitionTypedDict",
     "ApplicationStatus",
+    "ArrWaterfallCustomerCounts",
+    "ArrWaterfallCustomerCountsTypedDict",
+    "ArrWaterfallItem",
+    "ArrWaterfallItemTypedDict",
+    "ArrWaterfallMovements",
+    "ArrWaterfallMovementsTypedDict",
+    "ArrWaterfallPeriodTotal",
+    "ArrWaterfallPeriodTotalTypedDict",
+    "ArrWaterfallRequest",
+    "ArrWaterfallRequestTypedDict",
+    "ArrWaterfallResponse",
+    "ArrWaterfallResponseTypedDict",
     "AttemptInvoicePaymentRequest",
     "AttemptInvoicePaymentRequestTypedDict",
     "AttributedToCustomerResult",
@@ -3171,6 +3359,7 @@ __all__ = [
     "CancellationType",
     "CardDetails",
     "CardDetailsTypedDict",
+    "Category",
     "ChangeCustomerBillingEntityRequest",
     "ChangeCustomerBillingEntityRequestRequest",
     "ChangeCustomerBillingEntityRequestRequestTypedDict",
@@ -3437,6 +3626,12 @@ __all__ = [
     "CreateViewRequestTypedDict",
     "CreateWalletRequest",
     "CreateWalletRequestTypedDict",
+    "CreateWorkflowDefinitionRequest",
+    "CreateWorkflowDefinitionRequestDefinition",
+    "CreateWorkflowDefinitionRequestDefinitionTypedDict",
+    "CreateWorkflowDefinitionRequestTypedDict",
+    "CreateWorkflowRunRequest",
+    "CreateWorkflowRunRequestTypedDict",
     "CreditBreakdown",
     "CreditBreakdownTypedDict",
     "CreditGrantApplicationReason",
@@ -3554,6 +3749,8 @@ __all__ = [
     "DeleteTaxAssociationRequestTypedDict",
     "DeleteTaxRateRequest",
     "DeleteTaxRateRequestTypedDict",
+    "DeleteWorkflowDefinitionRequest",
+    "DeleteWorkflowDefinitionRequestTypedDict",
     "DelinkIntegrationMappingRequest",
     "DelinkIntegrationMappingRequestTypedDict",
     "Dir",
@@ -3757,6 +3954,10 @@ __all__ = [
     "GetCommitmentBillingTermsRequestTypedDict",
     "GetCommitmentRequest",
     "GetCommitmentRequestTypedDict",
+    "GetContractDocumentRequest",
+    "GetContractDocumentRequestTypedDict",
+    "GetContractDocumentResponse",
+    "GetContractDocumentResponseTypedDict",
     "GetContractRequest",
     "GetContractRequestTypedDict",
     "GetContractReviewRequest",
@@ -3922,6 +4123,16 @@ __all__ = [
     "GetWalletTransactionsTransactionStatus",
     "GetWalletsByCustomerIDRequest",
     "GetWalletsByCustomerIDRequestTypedDict",
+    "GetWorkflowActionRequest",
+    "GetWorkflowActionRequestTypedDict",
+    "GetWorkflowDefinitionByLookupKeyRequest",
+    "GetWorkflowDefinitionByLookupKeyRequestTypedDict",
+    "GetWorkflowDefinitionRequest",
+    "GetWorkflowDefinitionRequestTypedDict",
+    "GetWorkflowDefinitionVersionRequest",
+    "GetWorkflowDefinitionVersionRequestTypedDict",
+    "GetWorkflowRunRequest",
+    "GetWorkflowRunRequestTypedDict",
     "GlobalCustomField",
     "GlobalCustomFieldTypedDict",
     "Grain",
@@ -3952,6 +4163,8 @@ __all__ = [
     "InheritanceAction",
     "InlineFXRate",
     "InlineFXRateTypedDict",
+    "InputSchema",
+    "InputSchemaTypedDict",
     "InstalmentBillTrigger",
     "InstalmentDelivery",
     "InstalmentKind",
@@ -4196,10 +4409,21 @@ __all__ = [
     "ListViewsResponseTypedDict",
     "ListWalletTransactionsResponse",
     "ListWalletTransactionsResponseTypedDict",
+    "ListWorkflowActionsOrder",
+    "ListWorkflowActionsRequest",
+    "ListWorkflowActionsRequestTypedDict",
+    "ListWorkflowActionsResponse",
+    "ListWorkflowActionsResponseTypedDict",
+    "ListWorkflowActionsStatus",
+    "ListWorkflowDefinitionsResponse",
+    "ListWorkflowDefinitionsResponseTypedDict",
+    "ListWorkflowRunsResponse",
+    "ListWorkflowRunsResponseTypedDict",
     "ListWorkflowsResponse",
     "ListWorkflowsResponseTypedDict",
     "ManualBalanceDebitRequest",
     "ManualBalanceDebitRequestTypedDict",
+    "MarketplaceFailureReason",
     "MatchClassification",
     "MatchedMeter",
     "MatchedMeterTypedDict",
@@ -4235,6 +4459,8 @@ __all__ = [
     "Origin",
     "OutboundOptions",
     "OutboundOptionsTypedDict",
+    "OutputSchema",
+    "OutputSchemaTypedDict",
     "OverrideEntitlementRequest",
     "OverrideEntitlementRequestTypedDict",
     "OverrideLineItemRequest",
@@ -4321,6 +4547,7 @@ __all__ = [
     "PriceJSONBTransformQuantityTypedDict",
     "PriceLookupResult",
     "PriceLookupResultTypedDict",
+    "PriceOverrideSource",
     "PricePrice",
     "PricePriceTier",
     "PricePriceTierTypedDict",
@@ -4571,6 +4798,9 @@ __all__ = [
     "SubModifyInheritanceRequestTypedDict",
     "SubModifyLineItemChangeRequest",
     "SubModifyLineItemChangeRequestTypedDict",
+    "SubModifyMarkupAction",
+    "SubModifyMarkupParams",
+    "SubModifyMarkupParamsTypedDict",
     "SubModifyQuantityChangeRequest",
     "SubModifyQuantityChangeRequestTypedDict",
     "SubModifyTaxAction",
@@ -4629,6 +4859,7 @@ __all__ = [
     "SubscriptionPhaseResponseTypedDict",
     "SubscriptionPriceCreateRequest",
     "SubscriptionPriceCreateRequestTypedDict",
+    "SubscriptionPricingMode",
     "SubscriptionResponse",
     "SubscriptionResponsePaymentTerms",
     "SubscriptionResponseTypedDict",
@@ -4881,6 +5112,12 @@ __all__ = [
     "UpdateWalletRequestRequest",
     "UpdateWalletRequestRequestTypedDict",
     "UpdateWalletRequestTypedDict",
+    "UpdateWorkflowDefinitionRequest",
+    "UpdateWorkflowDefinitionRequestDefinition",
+    "UpdateWorkflowDefinitionRequestDefinitionTypedDict",
+    "UpdateWorkflowDefinitionRequestRequest",
+    "UpdateWorkflowDefinitionRequestRequestTypedDict",
+    "UpdateWorkflowDefinitionRequestTypedDict",
     "UploadBillingEntityBrandingAssetAsset",
     "UploadBillingEntityBrandingAssetFile",
     "UploadBillingEntityBrandingAssetFileTypedDict",
@@ -5015,6 +5252,12 @@ __all__ = [
     "WebhookDtoMandateTypedDict",
     "WebhookDtoMandateWebhookPayload",
     "WebhookDtoMandateWebhookPayloadTypedDict",
+    "WebhookDtoMarketplaceError",
+    "WebhookDtoMarketplaceErrorTypedDict",
+    "WebhookDtoMarketplaceUsageRecord",
+    "WebhookDtoMarketplaceUsageRecordTypedDict",
+    "WebhookDtoMarketplaceWebhookPayload",
+    "WebhookDtoMarketplaceWebhookPayloadTypedDict",
     "WebhookDtoMeter",
     "WebhookDtoMeterTypedDict",
     "WebhookDtoPayment",
@@ -5067,13 +5310,50 @@ __all__ = [
     "WebhookDtoWalletTypedDict",
     "WebhookDtoWalletWebhookPayload",
     "WebhookDtoWalletWebhookPayloadTypedDict",
+    "WebhookDtoWorkflowRunSummary",
+    "WebhookDtoWorkflowRunSummaryTypedDict",
+    "WebhookDtoWorkflowRunWebhookPayload",
+    "WebhookDtoWorkflowRunWebhookPayloadTypedDict",
     "WebhookEventName",
     "WindowSize",
+    "WorkflowActionCategory",
+    "WorkflowActionFilter",
+    "WorkflowActionFilterOrder",
+    "WorkflowActionFilterTypedDict",
+    "WorkflowActionResponse",
+    "WorkflowActionResponseTypedDict",
+    "WorkflowActionSchemaResponse",
+    "WorkflowActionSchemaResponseTypedDict",
+    "WorkflowDefinitionFilter",
+    "WorkflowDefinitionFilterOrder",
+    "WorkflowDefinitionFilterTypedDict",
+    "WorkflowDefinitionResponse",
+    "WorkflowDefinitionResponseDefinition",
+    "WorkflowDefinitionResponseDefinitionTypedDict",
+    "WorkflowDefinitionResponseTypedDict",
+    "WorkflowDefinitionVersionResponse",
+    "WorkflowDefinitionVersionResponseDefinition",
+    "WorkflowDefinitionVersionResponseDefinitionTypedDict",
+    "WorkflowDefinitionVersionResponseTypedDict",
     "WorkflowExecutionDTO",
     "WorkflowExecutionDTOTypedDict",
     "WorkflowExecutionFilter",
     "WorkflowExecutionFilterOrder",
     "WorkflowExecutionFilterTypedDict",
+    "WorkflowRunDefinitionResponse",
+    "WorkflowRunDefinitionResponseTypedDict",
+    "WorkflowRunError",
+    "WorkflowRunErrorTypedDict",
+    "WorkflowRunFilter",
+    "WorkflowRunFilterOrder",
+    "WorkflowRunFilterTypedDict",
+    "WorkflowRunResponse",
+    "WorkflowRunResponseTypedDict",
+    "WorkflowRunStatus",
+    "WorkflowStepResult",
+    "WorkflowStepResultTypedDict",
+    "WorkflowStepStatus",
+    "WorkflowTriggerType",
     "ZohoPayPalPaymentMethod",
     "ZohoPaymentGateway",
     "ZohoPaymentGatewaySettings",
@@ -5189,6 +5469,25 @@ _dynamic_imports: dict[str, str] = {
     "AnalyticsQueryResult": ".analyticsqueryresult",
     "AnalyticsQueryResultTypedDict": ".analyticsqueryresult",
     "ApplicationStatus": ".applicationstatus",
+    "ARRWaterfallClassifyBy": ".arrwaterfallclassifyby",
+    "ArrWaterfallCustomerCounts": ".arrwaterfallcustomercounts",
+    "ArrWaterfallCustomerCountsTypedDict": ".arrwaterfallcustomercounts",
+    "ARRWaterfallCustomerView": ".arrwaterfallcustomerview",
+    "ARRWaterfallDiscounts": ".arrwaterfalldiscounts",
+    "ARRWaterfallGranularity": ".arrwaterfallgranularity",
+    "ArrWaterfallItem": ".arrwaterfallitem",
+    "ArrWaterfallItemTypedDict": ".arrwaterfallitem",
+    "ARRWaterfallMetric": ".arrwaterfallmetric",
+    "ARRWaterfallMovement": ".arrwaterfallmovement",
+    "ArrWaterfallMovements": ".arrwaterfallmovements",
+    "ArrWaterfallMovementsTypedDict": ".arrwaterfallmovements",
+    "ArrWaterfallPeriodTotal": ".arrwaterfallperiodtotal",
+    "ArrWaterfallPeriodTotalTypedDict": ".arrwaterfallperiodtotal",
+    "ArrWaterfallRequest": ".arrwaterfallrequest",
+    "ArrWaterfallRequestTypedDict": ".arrwaterfallrequest",
+    "ArrWaterfallResponse": ".arrwaterfallresponse",
+    "ArrWaterfallResponseTypedDict": ".arrwaterfallresponse",
+    "ARRWaterfallStatus": ".arrwaterfallstatus",
     "AttemptInvoicePaymentRequest": ".attemptinvoicepaymentop",
     "AttemptInvoicePaymentRequestTypedDict": ".attemptinvoicepaymentop",
     "AttributedToCustomerResult": ".attributedtocustomerresult",
@@ -5565,6 +5864,12 @@ _dynamic_imports: dict[str, str] = {
     "CreateViewRequestTypedDict": ".createviewrequest",
     "CreateWalletRequest": ".createwalletrequest",
     "CreateWalletRequestTypedDict": ".createwalletrequest",
+    "CreateWorkflowDefinitionRequest": ".createworkflowdefinitionrequest",
+    "CreateWorkflowDefinitionRequestDefinition": ".createworkflowdefinitionrequest",
+    "CreateWorkflowDefinitionRequestDefinitionTypedDict": ".createworkflowdefinitionrequest",
+    "CreateWorkflowDefinitionRequestTypedDict": ".createworkflowdefinitionrequest",
+    "CreateWorkflowRunRequest": ".createworkflowrunrequest",
+    "CreateWorkflowRunRequestTypedDict": ".createworkflowrunrequest",
     "CreditBreakdown": ".creditbreakdown",
     "CreditBreakdownTypedDict": ".creditbreakdown",
     "CreditGrantApplicationReason": ".creditgrantapplicationreason",
@@ -5681,6 +5986,8 @@ _dynamic_imports: dict[str, str] = {
     "DeleteTaxAssociationRequestTypedDict": ".deletetaxassociationop",
     "DeleteTaxRateRequest": ".deletetaxrateop",
     "DeleteTaxRateRequestTypedDict": ".deletetaxrateop",
+    "DeleteWorkflowDefinitionRequest": ".deleteworkflowdefinitionop",
+    "DeleteWorkflowDefinitionRequestTypedDict": ".deleteworkflowdefinitionop",
     "DelinkIntegrationMappingRequest": ".delinkintegrationmappingrequest",
     "DelinkIntegrationMappingRequestTypedDict": ".delinkintegrationmappingrequest",
     "DownloadTaskExportRequest": ".downloadtaskexportop",
@@ -5877,6 +6184,10 @@ _dynamic_imports: dict[str, str] = {
     "GetCommitmentBillingTermsRequestTypedDict": ".getcommitmentbillingtermsop",
     "GetCommitmentRequest": ".getcommitmentop",
     "GetCommitmentRequestTypedDict": ".getcommitmentop",
+    "GetContractDocumentRequest": ".getcontractdocumentop",
+    "GetContractDocumentRequestTypedDict": ".getcontractdocumentop",
+    "GetContractDocumentResponse": ".getcontractdocumentop",
+    "GetContractDocumentResponseTypedDict": ".getcontractdocumentop",
     "GetContractRequest": ".getcontractop",
     "GetContractRequestTypedDict": ".getcontractop",
     "GetContractReviewRequest": ".getcontractreviewop",
@@ -6044,6 +6355,16 @@ _dynamic_imports: dict[str, str] = {
     "GetWalletTransactionsTransactionReason": ".getwallettransactionsop",
     "GetWalletTransactionsTransactionStatus": ".getwallettransactionsop",
     "Type": ".getwallettransactionsop",
+    "GetWorkflowActionRequest": ".getworkflowactionop",
+    "GetWorkflowActionRequestTypedDict": ".getworkflowactionop",
+    "GetWorkflowDefinitionByLookupKeyRequest": ".getworkflowdefinitionbylookupkeyop",
+    "GetWorkflowDefinitionByLookupKeyRequestTypedDict": ".getworkflowdefinitionbylookupkeyop",
+    "GetWorkflowDefinitionRequest": ".getworkflowdefinitionop",
+    "GetWorkflowDefinitionRequestTypedDict": ".getworkflowdefinitionop",
+    "GetWorkflowDefinitionVersionRequest": ".getworkflowdefinitionversionop",
+    "GetWorkflowDefinitionVersionRequestTypedDict": ".getworkflowdefinitionversionop",
+    "GetWorkflowRunRequest": ".getworkflowrunop",
+    "GetWorkflowRunRequestTypedDict": ".getworkflowrunop",
     "GlobalCustomField": ".globalcustomfield",
     "GlobalCustomFieldTypedDict": ".globalcustomfield",
     "Grain": ".grain",
@@ -6320,10 +6641,22 @@ _dynamic_imports: dict[str, str] = {
     "ListViewsResponseTypedDict": ".listviewsresponse",
     "ListWalletTransactionsResponse": ".listwallettransactionsresponse",
     "ListWalletTransactionsResponseTypedDict": ".listwallettransactionsresponse",
+    "Category": ".listworkflowactionsop",
+    "ListWorkflowActionsOrder": ".listworkflowactionsop",
+    "ListWorkflowActionsRequest": ".listworkflowactionsop",
+    "ListWorkflowActionsRequestTypedDict": ".listworkflowactionsop",
+    "ListWorkflowActionsStatus": ".listworkflowactionsop",
+    "ListWorkflowActionsResponse": ".listworkflowactionsresponse",
+    "ListWorkflowActionsResponseTypedDict": ".listworkflowactionsresponse",
+    "ListWorkflowDefinitionsResponse": ".listworkflowdefinitionsresponse",
+    "ListWorkflowDefinitionsResponseTypedDict": ".listworkflowdefinitionsresponse",
+    "ListWorkflowRunsResponse": ".listworkflowrunsresponse",
+    "ListWorkflowRunsResponseTypedDict": ".listworkflowrunsresponse",
     "ListWorkflowsResponse": ".listworkflowsresponse",
     "ListWorkflowsResponseTypedDict": ".listworkflowsresponse",
     "ManualBalanceDebitRequest": ".manualbalancedebitrequest",
     "ManualBalanceDebitRequestTypedDict": ".manualbalancedebitrequest",
+    "MarketplaceFailureReason": ".marketplacefailurereason",
     "MatchClassification": ".matchclassification",
     "MatchedMeter": ".matchedmeter",
     "MatchedMeterTypedDict": ".matchedmeter",
@@ -6448,6 +6781,7 @@ _dynamic_imports: dict[str, str] = {
     "PriceFilterTypedDict": ".pricefilter",
     "PriceLookupResult": ".pricelookupresult",
     "PriceLookupResultTypedDict": ".pricelookupresult",
+    "PriceOverrideSource": ".priceoverridesource",
     "PriceType": ".pricetype",
     "PriceUnitConfig": ".priceunitconfig",
     "PriceUnitConfigTypedDict": ".priceunitconfig",
@@ -6687,6 +7021,9 @@ _dynamic_imports: dict[str, str] = {
     "SubModifyInheritanceRequestTypedDict": ".submodifyinheritancerequest",
     "SubModifyLineItemChangeRequest": ".submodifylineitemchangerequest",
     "SubModifyLineItemChangeRequestTypedDict": ".submodifylineitemchangerequest",
+    "SubModifyMarkupAction": ".submodifymarkupaction",
+    "SubModifyMarkupParams": ".submodifymarkupparams",
+    "SubModifyMarkupParamsTypedDict": ".submodifymarkupparams",
     "SubModifyQuantityChangeRequest": ".submodifyquantitychangerequest",
     "SubModifyQuantityChangeRequestTypedDict": ".submodifyquantitychangerequest",
     "SubModifyTaxAction": ".submodifytaxaction",
@@ -6749,6 +7086,7 @@ _dynamic_imports: dict[str, str] = {
     "SubscriptionPhaseResponseTypedDict": ".subscriptionphaseresponse",
     "SubscriptionPriceCreateRequest": ".subscriptionpricecreaterequest",
     "SubscriptionPriceCreateRequestTypedDict": ".subscriptionpricecreaterequest",
+    "SubscriptionPricingMode": ".subscriptionpricingmode",
     "SubscriptionResponseV2": ".subscriptionresponsev2",
     "SubscriptionResponseV2PaymentTerms": ".subscriptionresponsev2",
     "SubscriptionResponseV2TypedDict": ".subscriptionresponsev2",
@@ -6991,6 +7329,12 @@ _dynamic_imports: dict[str, str] = {
     "UpdateWalletRequestRequestTypedDict": ".updatewalletop",
     "UpdateWalletRequest": ".updatewalletrequest",
     "UpdateWalletRequestTypedDict": ".updatewalletrequest",
+    "UpdateWorkflowDefinitionRequestRequest": ".updateworkflowdefinitionop",
+    "UpdateWorkflowDefinitionRequestRequestTypedDict": ".updateworkflowdefinitionop",
+    "UpdateWorkflowDefinitionRequest": ".updateworkflowdefinitionrequest",
+    "UpdateWorkflowDefinitionRequestDefinition": ".updateworkflowdefinitionrequest",
+    "UpdateWorkflowDefinitionRequestDefinitionTypedDict": ".updateworkflowdefinitionrequest",
+    "UpdateWorkflowDefinitionRequestTypedDict": ".updateworkflowdefinitionrequest",
     "UPIDetails": ".upidetails",
     "UPIDetailsTypedDict": ".upidetails",
     "UploadBillingEntityBrandingAssetAsset": ".uploadbillingentitybrandingassetop",
@@ -7126,6 +7470,12 @@ _dynamic_imports: dict[str, str] = {
     "WebhookDtoMandateTypedDict": ".webhookdto_mandate",
     "WebhookDtoMandateWebhookPayload": ".webhookdto_mandatewebhookpayload",
     "WebhookDtoMandateWebhookPayloadTypedDict": ".webhookdto_mandatewebhookpayload",
+    "WebhookDtoMarketplaceError": ".webhookdto_marketplaceerror",
+    "WebhookDtoMarketplaceErrorTypedDict": ".webhookdto_marketplaceerror",
+    "WebhookDtoMarketplaceUsageRecord": ".webhookdto_marketplaceusagerecord",
+    "WebhookDtoMarketplaceUsageRecordTypedDict": ".webhookdto_marketplaceusagerecord",
+    "WebhookDtoMarketplaceWebhookPayload": ".webhookdto_marketplacewebhookpayload",
+    "WebhookDtoMarketplaceWebhookPayloadTypedDict": ".webhookdto_marketplacewebhookpayload",
     "WebhookDtoMeter": ".webhookdto_meter",
     "WebhookDtoMeterTypedDict": ".webhookdto_meter",
     "WebhookDtoPayment": ".webhookdto_payment",
@@ -7178,13 +7528,54 @@ _dynamic_imports: dict[str, str] = {
     "WebhookDtoWalletTransactionTypedDict": ".webhookdto_wallettransaction",
     "WebhookDtoWalletWebhookPayload": ".webhookdto_walletwebhookpayload",
     "WebhookDtoWalletWebhookPayloadTypedDict": ".webhookdto_walletwebhookpayload",
+    "WebhookDtoWorkflowRunSummary": ".webhookdto_workflowrunsummary",
+    "WebhookDtoWorkflowRunSummaryTypedDict": ".webhookdto_workflowrunsummary",
+    "WebhookDtoWorkflowRunWebhookPayload": ".webhookdto_workflowrunwebhookpayload",
+    "WebhookDtoWorkflowRunWebhookPayloadTypedDict": ".webhookdto_workflowrunwebhookpayload",
     "WebhookEventName": ".webhookeventname",
     "WindowSize": ".windowsize",
+    "WorkflowActionCategory": ".workflowactioncategory",
+    "WorkflowActionFilter": ".workflowactionfilter",
+    "WorkflowActionFilterOrder": ".workflowactionfilter",
+    "WorkflowActionFilterTypedDict": ".workflowactionfilter",
+    "WorkflowActionResponse": ".workflowactionresponse",
+    "WorkflowActionResponseTypedDict": ".workflowactionresponse",
+    "InputSchema": ".workflowactionschemaresponse",
+    "InputSchemaTypedDict": ".workflowactionschemaresponse",
+    "OutputSchema": ".workflowactionschemaresponse",
+    "OutputSchemaTypedDict": ".workflowactionschemaresponse",
+    "WorkflowActionSchemaResponse": ".workflowactionschemaresponse",
+    "WorkflowActionSchemaResponseTypedDict": ".workflowactionschemaresponse",
+    "WorkflowDefinitionFilter": ".workflowdefinitionfilter",
+    "WorkflowDefinitionFilterOrder": ".workflowdefinitionfilter",
+    "WorkflowDefinitionFilterTypedDict": ".workflowdefinitionfilter",
+    "WorkflowDefinitionResponse": ".workflowdefinitionresponse",
+    "WorkflowDefinitionResponseDefinition": ".workflowdefinitionresponse",
+    "WorkflowDefinitionResponseDefinitionTypedDict": ".workflowdefinitionresponse",
+    "WorkflowDefinitionResponseTypedDict": ".workflowdefinitionresponse",
+    "WorkflowDefinitionVersionResponse": ".workflowdefinitionversionresponse",
+    "WorkflowDefinitionVersionResponseDefinition": ".workflowdefinitionversionresponse",
+    "WorkflowDefinitionVersionResponseDefinitionTypedDict": ".workflowdefinitionversionresponse",
+    "WorkflowDefinitionVersionResponseTypedDict": ".workflowdefinitionversionresponse",
     "WorkflowExecutionDTO": ".workflowexecutiondto",
     "WorkflowExecutionDTOTypedDict": ".workflowexecutiondto",
     "WorkflowExecutionFilter": ".workflowexecutionfilter",
     "WorkflowExecutionFilterOrder": ".workflowexecutionfilter",
     "WorkflowExecutionFilterTypedDict": ".workflowexecutionfilter",
+    "WorkflowRunDefinitionResponse": ".workflowrundefinitionresponse",
+    "WorkflowRunDefinitionResponseTypedDict": ".workflowrundefinitionresponse",
+    "WorkflowRunError": ".workflowrunerror",
+    "WorkflowRunErrorTypedDict": ".workflowrunerror",
+    "WorkflowRunFilter": ".workflowrunfilter",
+    "WorkflowRunFilterOrder": ".workflowrunfilter",
+    "WorkflowRunFilterTypedDict": ".workflowrunfilter",
+    "WorkflowRunResponse": ".workflowrunresponse",
+    "WorkflowRunResponseTypedDict": ".workflowrunresponse",
+    "WorkflowRunStatus": ".workflowrunstatus",
+    "WorkflowStepResult": ".workflowstepresult",
+    "WorkflowStepResultTypedDict": ".workflowstepresult",
+    "WorkflowStepStatus": ".workflowstepstatus",
+    "WorkflowTriggerType": ".workflowtriggertype",
     "ZohoPaymentGateway": ".zohopaymentgateway",
     "ZohoPaymentGatewaySettings": ".zohopaymentgatewaysettings",
     "ZohoPaymentGatewaySettingsTypedDict": ".zohopaymentgatewaysettings",

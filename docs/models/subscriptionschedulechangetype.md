@@ -6,7 +6,7 @@
 from flexprice.models import SubscriptionScheduleChangeType
 
 # Open enum: unrecognized values are captured as UnrecognizedStr
-value: SubscriptionScheduleChangeType = "plan_change"
+value: SubscriptionScheduleChangeType = "markup_change"
 ```
 
 
@@ -14,5 +14,6 @@ value: SubscriptionScheduleChangeType = "plan_change"
 
 This is an open enum. Unrecognized values will not fail type checks.
 
+- `"markup_change"`
 - `"plan_change"`
 - `"cancellation"`

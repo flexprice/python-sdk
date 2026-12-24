@@ -14,7 +14,7 @@ class WaterfallRequestTypedDict(TypedDict):
     period_start: str
     r"""YYYY-MM"""
     as_of: NotRequired[str]
-    r"""report date: pending and scheduled split here; defaults to now"""
+    r"""report date: months ended by it get balances, and a range ended by it is forecast at it; defaults to now"""
     contract_ids: NotRequired[List[str]]
     currency: NotRequired[str]
     r"""defaults to the currency with the most entries"""
@@ -38,7 +38,7 @@ class WaterfallRequest(BaseModel):
     r"""YYYY-MM"""
 
     as_of: Optional[str] = None
-    r"""report date: pending and scheduled split here; defaults to now"""
+    r"""report date: months ended by it get balances, and a range ended by it is forecast at it; defaults to now"""
 
     contract_ids: Optional[List[str]] = None
 

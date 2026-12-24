@@ -17,6 +17,7 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"feature"`
 - `"customer"`
 - `"plan"`
+- `"addon"`
 - `"subscription"`
 - `"invoice"`
 - `"payment"`
@@ -33,3 +34,4 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"commitment"`
 - `"billing_term"`
 - `"billing_instalment"`
+- `"workflow_run"`

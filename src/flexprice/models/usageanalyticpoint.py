@@ -9,6 +9,8 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class UsageAnalyticPointTypedDict(TypedDict):
+    allocated_commitment_cost: NotRequired[str]
+    r"""AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost."""
     buckets: NotRequired[List[PointBucketTypedDict]]
     r"""Buckets lists every commitment bucket this (possibly rolled-up) window
     overlaps — only populated when BreakdownBucket=true and the line item has
@@ -18,6 +20,8 @@ class UsageAnalyticPointTypedDict(TypedDict):
     mix all overlapped buckets and out-of-bucket time and CANNOT be split per
     bucket — read bucket_summaries for exact per-bucket cost.
     """
+    committed_amount: NotRequired[str]
+    committed_quantity: NotRequired[str]
     computed_commitment_utilized_amount: NotRequired[str]
     r"""Commitment breakdown (only populated for windowed commitments)"""
     computed_commitment_utilized_quantity: NotRequired[str]
@@ -33,10 +37,15 @@ class UsageAnalyticPointTypedDict(TypedDict):
     r"""Number of events in this time window"""
     subtotal: NotRequired[str]
     timestamp: NotRequired[str]
+    unused_amount: NotRequired[str]
+    unused_quantity: NotRequired[str]
     usage: NotRequired[str]
 
 
 class UsageAnalyticPoint(BaseModel):
+    allocated_commitment_cost: Optional[str] = None
+    r"""AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost."""
+
     buckets: Optional[List[PointBucket]] = None
     r"""Buckets lists every commitment bucket this (possibly rolled-up) window
     overlaps — only populated when BreakdownBucket=true and the line item has
@@ -46,6 +55,10 @@ class UsageAnalyticPoint(BaseModel):
     mix all overlapped buckets and out-of-bucket time and CANNOT be split per
     bucket — read bucket_summaries for exact per-bucket cost.
     """
+
+    committed_amount: Optional[str] = None
+
+    committed_quantity: Optional[str] = None
 
     computed_commitment_utilized_amount: Optional[str] = None
     r"""Commitment breakdown (only populated for windowed commitments)"""
@@ -73,13 +86,20 @@ class UsageAnalyticPoint(BaseModel):
 
     timestamp: Optional[str] = None
 
+    unused_amount: Optional[str] = None
+
+    unused_quantity: Optional[str] = None
+
     usage: Optional[str] = None
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "allocated_commitment_cost",
                 "buckets",
+                "committed_amount",
+                "committed_quantity",
                 "computed_commitment_utilized_amount",
                 "computed_commitment_utilized_quantity",
                 "computed_overage_amount",
@@ -91,6 +111,8 @@ class UsageAnalyticPoint(BaseModel):
                 "event_count",
                 "subtotal",
                 "timestamp",
+                "unused_amount",
+                "unused_quantity",
                 "usage",
             ]
         )

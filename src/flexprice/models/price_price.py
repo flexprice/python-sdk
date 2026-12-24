@@ -12,6 +12,7 @@ from .price_jsonbtransformquantity import (
 )
 from .price_pricetier import PricePriceTier, PricePriceTierTypedDict
 from .priceentitytype import PriceEntityType
+from .priceoverridesource import PriceOverrideSource
 from .pricetype import PriceType
 from .priceunittype import PriceUnitType
 from .status import Status
@@ -69,6 +70,11 @@ class PricePriceTypedDict(TypedDict):
     r"""MeterID is the id of the meter for usage based pricing"""
     min_quantity: NotRequired[Nullable[str]]
     r"""MinQuantity is the minimum quantity of the price"""
+    overridden_price_id: NotRequired[str]
+    r"""OverriddenPriceID is the plan or add-on price version this subscription price's amounts are computed
+    from. Set only when override_source is MARKUP.
+    """
+    override_source: NotRequired[PriceOverrideSource]
     parent_price_id: NotRequired[str]
     r"""ParentPriceID references the root price (always set for price lineage tracking)"""
     price_unit: NotRequired[str]
@@ -174,6 +180,13 @@ class PricePrice(BaseModel):
     min_quantity: OptionalNullable[str] = UNSET
     r"""MinQuantity is the minimum quantity of the price"""
 
+    overridden_price_id: Optional[str] = None
+    r"""OverriddenPriceID is the plan or add-on price version this subscription price's amounts are computed
+    from. Set only when override_source is MARKUP.
+    """
+
+    override_source: Optional[PriceOverrideSource] = None
+
     parent_price_id: Optional[str] = None
     r"""ParentPriceID references the root price (always set for price lineage tracking)"""
 
@@ -253,6 +266,8 @@ class PricePrice(BaseModel):
                 "metadata",
                 "meter_id",
                 "min_quantity",
+                "overridden_price_id",
+                "override_source",
                 "parent_price_id",
                 "price_unit",
                 "price_unit_amount",

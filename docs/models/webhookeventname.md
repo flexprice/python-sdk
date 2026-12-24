@@ -35,6 +35,8 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"commitment.created"`
 - `"commitment.updated"`
 - `"commitment.terminated"`
+- `"workflow_run.completed"`
+- `"workflow_run.failed"`
 - `"billing_terms.created"`
 - `"billing_terms.updated"`
 - `"billing_instalment.created"`
@@ -94,3 +96,10 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"mandate.setup_attempt_failed"`
 - `"mandate.setup_expired"`
 - `"event.rejected"`
+- `"marketplace.usage_report.failed"`
+- `"marketplace.usage_report.succeeded"`
+- `"marketplace.connection.auth_failed"`
+- `"marketplace.usage_flush.completed"`
+- `"marketplace.usage_flush.failed"`
+- `"price_sync.completed"`
+- `"price.product_changed"`
